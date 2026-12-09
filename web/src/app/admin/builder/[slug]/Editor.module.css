@@ -1,0 +1,2434 @@
+/* Редактор занимает весь экран поверх шапки сайта: предпросмотру нужно место. */
+.editor {
+  --card-shadow: 0 8px 30px rgb(20 22 40 / 0.1), 0 1px 3px rgb(20 22 40 / 0.06);
+  --soft: #f2f3f6;
+  --dim: #7d818c;
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  grid-template: auto minmax(0, 1fr) auto / auto minmax(0, 1fr) auto;
+  gap: 10px;
+  padding: 10px;
+  background: #eceef2;
+  color: #16171a;
+  font-size: 14px;
+}
+
+.bar {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+/* длинное название курса уступает место кнопкам */
+.bar strong {
+  max-width: 240px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.editor button {
+  padding: 6px 12px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  background: var(--soft);
+  color: #16171a;
+  font: inherit;
+  cursor: pointer;
+}
+
+.editor button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.editor button[aria-pressed="true"] {
+  background: #eeecff;
+  color: #5046e5;
+}
+
+.publish {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.state {
+  color: #777;
+  font-size: 13px;
+}
+
+.dialog {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  z-index: 10;
+  width: 340px;
+  padding: 14px;
+  border: 1px solid #d0d0d0;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 12px 32px rgb(0 0 0 / .18);
+  line-height: 1.45;
+}
+
+.dialog p {
+  margin: 0 0 10px;
+}
+
+.stage {
+  grid-area: 2 / 2;
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #dfe2e9;
+}
+
+.stage iframe {
+  position: absolute;
+  top: 0;
+  border: 0;
+  background: #fff;
+  transform-origin: top left;
+}
+
+.notice {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  translate: -50%;
+  width: max-content;
+  max-width: calc(100% - 32px);
+  margin: 0;
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: #111;
+  color: #fff;
+  line-height: 1.4;
+}
+
+/* настройки выбранного: всегда на одном месте, чтобы страница не прыгала */
+.inspector {
+  grid-area: 2 / 3 / 4 / 4;
+  display: flex;
+  flex-direction: column;
+  width: 288px;
+  min-height: 0;
+  overflow: hidden;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: var(--card-shadow);
+  font-size: 13px;
+}
+
+.inspector > .error,
+.inspector > .hint {
+  margin: 8px 14px 0;
+}
+
+.inspector > .crumbs {
+  padding: 10px 8px 4px;
+}
+
+.tabbar {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  gap: 2px;
+  margin: 6px 10px 0;
+  padding: 3px;
+  border-radius: 11px;
+  background: var(--soft);
+}
+
+.editor .tabbar button {
+  flex: 1;
+  padding: 5px 0;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--dim);
+  font-weight: 600;
+}
+
+.editor .tabbar button[aria-selected="true"] {
+  background: #fff;
+  color: #16171a;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.12);
+}
+
+.only {
+  margin: 10px 14px 0;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: #eeecff;
+  color: #5046e5;
+  line-height: 1.4;
+}
+
+.panel {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  padding: 4px 14px 40px;
+  border: 0;
+  overflow-y: auto;
+}
+
+.panel section,
+.panel details {
+  margin-top: 16px;
+}
+
+/* своё значение для узкой ширины заметно сразу */
+.panel section[data-own] {
+  margin-inline: -8px;
+  padding: 6px 8px;
+  border-radius: 8px;
+  background: #f4f3ff;
+  box-shadow: inset 2px 0 #6256f5;
+}
+
+.panel h3 {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 18px;
+  gap: 8px;
+  margin: 0 0 6px;
+  color: #8a8a93;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.panel h3 .reset {
+  text-transform: none;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+
+.panel summary {
+  cursor: pointer;
+  color: #555;
+}
+
+.panel .choice + .choice,
+.panel details .choice {
+  margin-top: 4px;
+}
+
+.editor .wide {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+}
+
+/* значки выбора — всегда в одну строку равными долями */
+.choice.icons {
+  flex-wrap: nowrap;
+}
+
+.editor .choice.icons button {
+  display: flex;
+  flex: 1 1 0;
+  align-items: center;
+  justify-content: center;
+  height: 30px;
+  min-width: 0;
+  padding: 0;
+}
+
+.panel .choice + .choice {
+  margin-top: 4px;
+}
+
+.line {
+  display: flex;
+  align-items: stretch;
+  gap: 4px;
+}
+
+.stepper + .line,
+.line + .choice {
+  margin-top: 4px;
+}
+
+.line > .choice {
+  flex: 1;
+}
+
+.line > label {
+  width: 58px;
+}
+
+.unseen {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.sides {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+}
+
+.sides label > span {
+  text-align: center;
+  font-size: 13px;
+}
+
+.ratio {
+  display: flex;
+  gap: 2px;
+  width: 34px;
+  height: 14px;
+}
+
+.ratio i {
+  border: 1.5px solid currentColor;
+  border-radius: 2px;
+}
+
+/* кнопки-значки */
+.editor .segment button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 34px;
+  height: 30px;
+}
+
+.stepper {
+  display: flex;
+  align-items: stretch;
+  gap: 4px;
+}
+
+.stepper label {
+  flex: 1;
+}
+
+.stepper label {
+  min-width: 0;
+}
+
+.editor .stepper button {
+  width: 34px;
+  padding: 5px 0;
+}
+
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+}
+
+.editor .tiles button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 6px 0 4px;
+  font-size: 10px;
+}
+
+.tiles i {
+  font-size: 18px;
+  font-style: normal;
+  line-height: 1;
+}
+
+.select {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.select select {
+  width: 150px;
+  padding: 5px 6px;
+  border: 1px solid #d0d0d0;
+  border-radius: 6px;
+  background: #fff;
+  font: inherit;
+}
+
+.segment {
+  display: flex;
+  padding: 2px;
+  border-radius: 8px;
+  background: #f1f1f3;
+}
+
+.editor .segment button {
+  padding: 4px 10px;
+  border: 0;
+  background: transparent;
+}
+
+.editor .segment button[aria-pressed="true"] {
+  background: #fff;
+  color: #111;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.16);
+}
+
+.more {
+  position: relative;
+}
+
+.menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  z-index: 10;
+  padding: 4px;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 8px 28px rgb(0 0 0 / 0.22);
+  white-space: nowrap;
+}
+
+.editor .menu button {
+  border: 0;
+}
+
+.editor .reset {
+  padding: 0;
+  border: 0;
+  color: #6256f5;
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.crumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+}
+
+.editor .crumbs button {
+  padding: 2px 6px;
+  border: 0;
+  color: #6256f5;
+}
+
+.editor .crumbs button[aria-current] {
+  color: #111;
+  font-weight: 700;
+}
+
+.crumbs button + button::before {
+  content: "› ";
+  color: #999;
+}
+
+.title {
+  margin: 6px 0;
+  overflow-wrap: anywhere;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.editor .chips button {
+  padding: 3px 8px;
+  background: #f3f3f3;
+  border-color: transparent;
+  font-size: 12px;
+}
+
+.hint {
+  margin: 8px 0 6px;
+  color: #777;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.warning {
+  margin: 8px 0 0;
+  padding: 8px 10px;
+  border-radius: 6px;
+  background: #fff2c7;
+  line-height: 1.5;
+}
+
+.choice {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.editor .choice button {
+  flex: 1 0 auto;
+  padding: 5px 8px;
+  font-size: 13px;
+}
+
+.numbers {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(64px, 1fr));
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.number {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  color: #777;
+  font-size: 11px;
+}
+
+.number input {
+  width: 100%;
+  min-width: 0;
+  padding: 5px 6px;
+  border: 1px solid #d0d0d0;
+  border-radius: 6px;
+  color: #111;
+  font: inherit;
+}
+
+.add {
+  margin: 8px 0;
+}
+
+.add > .send {
+  width: 100%;
+}
+
+.swatches {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.editor .swatches button {
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border-radius: 50%;
+}
+
+.editor .swatches button[aria-pressed="true"] {
+  outline: 2px solid #6256f5;
+  outline-offset: 2px;
+}
+
+.anyColor {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+/* «любой цвет» — радуга, чтобы не казаться ещё одним кружком из набора */
+.anyColor span {
+  width: 24px;
+  height: 24px;
+  border: 1px solid rgb(0 0 0 / 0.14);
+  border-radius: 50%;
+  background: conic-gradient(#ff5a5a, #ffc000, #4cd07a, #38c6e0, #6256f5, #e256c8, #ff5a5a);
+}
+
+.anyColor span[data-on] {
+  outline: 2px solid #6256f5;
+  outline-offset: 2px;
+}
+
+.anyColor input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.pictures {
+  margin-top: 8px;
+}
+
+.upload {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 12px;
+  border: 1px dashed #999;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.upload small {
+  color: #777;
+}
+
+.upload input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.upload:focus-within {
+  outline: 2px solid #6256f5;
+}
+
+.thumbs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  max-height: 240px;
+  margin-top: 8px;
+  overflow-y: auto;
+}
+
+.editor .thumbs button {
+  padding: 2px;
+  aspect-ratio: 1;
+  background: #eee;
+}
+
+.editor .thumbs button[aria-pressed="true"] {
+  border: 2px solid #6256f5;
+  background: #eee;
+}
+
+.thumbs img,
+.current {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.current {
+  display: block;
+  height: 90px;
+  margin-bottom: 6px;
+  background: #eee;
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  cursor: pointer;
+}
+
+.log {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px;
+}
+
+.log p {
+  margin: 0 0 10px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-height: 1.45;
+}
+
+.user {
+  margin-left: 32px !important;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: #fff2c7;
+}
+
+.assistant {
+  margin-right: 16px !important;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: #f3f3f3;
+}
+
+.note {
+  color: #777;
+  font-size: 13px;
+  text-align: center;
+}
+
+.error {
+  margin: 0;
+  color: #b00020;
+}
+
+.hello {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: #555;
+}
+
+.editor .hello button {
+  text-align: left;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 16px 16px;
+  border-top: 1px solid #e5e5e5;
+}
+
+.picked {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.picked span {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: #6256f5;
+}
+
+.form textarea {
+  resize: vertical;
+  padding: 10px;
+  border: 1px solid #d0d0d0;
+  border-radius: 8px;
+  font: inherit;
+}
+
+.editor .send {
+  border-color: transparent;
+  background: #16171a;
+  color: #fff;
+  padding: 10px;
+  font-weight: 600;
+}
+
+/* меню у блока и всё, что открывается поверх предпросмотра */
+.toolbar {
+  position: absolute;
+  z-index: 5;
+  width: max-content;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.tools {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 9px;
+  background: #18181b;
+  box-shadow: 0 4px 18px rgb(0 0 0 / .25);
+  white-space: nowrap;
+}
+
+.editor .tools button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 30px;
+  height: 28px;
+  padding: 0 8px;
+  border: 0;
+  background: transparent;
+  color: #fff;
+  font-size: 13px;
+}
+
+.editor .tools button:hover:not(:disabled),
+.editor .tools button[aria-expanded="true"] {
+  background: #3f3f46;
+}
+
+.popup,
+.adder,
+.answer {
+  box-sizing: border-box;
+  width: 340px;
+  padding: 12px;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 8px 28px rgb(0 0 0 / .22);
+  overflow-y: auto;
+}
+
+.popup {
+  position: absolute;
+  left: 0;
+}
+
+.adder {
+  position: absolute;
+  z-index: 5;
+}
+
+/* меряется по высоте, поэтому отступы детей не должны вылезать наружу */
+.body {
+  display: flow-root;
+}
+
+.group {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.popup section + section {
+  margin-top: 12px;
+}
+
+.popup h3,
+.adder h3 {
+  display: flex;
+  justify-content: space-between;
+  margin: 0 0 8px;
+  font-size: 13px;
+}
+
+.popup form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.popup textarea {
+  resize: vertical;
+  padding: 10px;
+  border: 1px solid #d0d0d0;
+  border-radius: 8px;
+  font: inherit;
+}
+
+.editor .first {
+  position: absolute;
+  top: 24px;
+  left: 50%;
+  translate: -50%;
+  border-color: #6256f5;
+  background: #6256f5;
+  color: #fff;
+}
+
+/* крестик и кнопки всегда на виду, длинный ответ прокручивается между ними */
+.answer {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: calc(100% - 32px);
+  max-height: min(45%, 320px);
+  overflow: hidden;
+}
+
+.answer header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.editor .answer header button {
+  padding: 2px 8px;
+}
+
+.said {
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.answer p {
+  margin: 0;
+  white-space: pre-wrap;
+  line-height: 1.45;
+}
+
+/* дорожка лежит под страницей и не закрывает её */
+.timeline {
+  grid-area: 3 / 2;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  max-height: 36vh;
+  margin: 0;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: var(--card-shadow);
+  font-size: 12px;
+}
+
+.timelineHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.timelineHead strong {
+  font-size: 13px;
+}
+
+.timelineHead .check {
+  margin: 0;
+}
+
+.editor .timeline button {
+  font-size: 12px;
+}
+
+.editor .timelineHead > button,
+.editor .timeline .segment button {
+  display: flex;
+  align-items: center;
+  height: 30px;
+}
+
+.lengthStep {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.lengthStep span {
+  min-width: 34px;
+  text-align: center;
+}
+
+.editor .lengthStep button {
+  width: 28px;
+  height: 30px;
+  padding: 0;
+}
+
+.timelineTime {
+  margin-left: auto;
+  color: #e11d48;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.timelineRows {
+  min-height: 0;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.timelineRow {
+  display: grid;
+  grid-template-columns: minmax(90px, 190px) minmax(0, 1fr) 36px;
+  align-items: center;
+  gap: 8px;
+  min-height: 26px;
+}
+
+.scrubber {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: #fff;
+}
+
+.scrubber > div {
+  padding: 0 8px;
+}
+
+.ruler {
+  display: flex;
+  color: #a1a1aa;
+  font-size: 10px;
+}
+
+.ruler i {
+  flex: none;
+  overflow: hidden;
+  padding-left: 2px;
+  border-left: 1px solid #e5e5e5;
+  font-style: normal;
+}
+
+/* бегунок шире дорожки на свою ширину, чтобы вставать ровно над точками */
+.scrubber input {
+  display: block;
+  width: calc(100% + 14px);
+  height: 16px;
+  margin: 0 -7px;
+  appearance: none;
+  background: transparent;
+  cursor: ew-resize;
+}
+
+.scrubber input::-webkit-slider-runnable-track {
+  height: 2px;
+  background: #e4e4e7;
+}
+
+.scrubber input::-webkit-slider-thumb {
+  width: 14px;
+  height: 14px;
+  margin-top: -6px;
+  appearance: none;
+  border-radius: 50% 50% 50% 0;
+  background: #e11d48;
+  rotate: -45deg;
+}
+
+.scrubber input::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border: 0;
+  border-radius: 50%;
+  background: #e11d48;
+}
+
+.editor .timeline .timelineName {
+  overflow: hidden;
+  padding: 2px 6px;
+  border: 0;
+  text-align: left;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.timelineRow[data-chosen] .timelineName {
+  background: #eeecff;
+  color: #5046e5;
+  font-weight: 700;
+}
+
+/* деления по единице; красная черта — где стоит ползунок */
+.lane {
+  position: relative;
+  height: 20px;
+  margin: 0 8px;
+  background: repeating-linear-gradient(90deg, #e4e4e7 0 1px, #f6f6f7 1px var(--step));
+}
+
+.lane::after {
+  content: "";
+  position: absolute;
+  top: -3px;
+  bottom: -3px;
+  left: var(--head);
+  width: 1px;
+  background: #e11d48;
+  pointer-events: none;
+}
+
+.lanes {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+/* полоска: края «начало» и «конец» и что между ними; выбранная — того же синего, что панель и рамка */
+.editor .timeline .clip {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  bottom: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: stretch;
+  min-width: 14px;
+  overflow: hidden;
+  padding: 0;
+  border: 1px solid #c9c9d1;
+  border-radius: 5px;
+  background: #e9e9ed;
+  color: #27272a;
+  font-size: 11px;
+  white-space: nowrap;
+  cursor: grab;
+  touch-action: none;
+  container-type: inline-size;
+}
+
+.editor .timeline .clip[aria-pressed="true"] {
+  border-color: #6256f5;
+  background: #e4e1ff;
+}
+
+.clip > span {
+  display: flex;
+  align-items: center;
+  padding: 0 5px;
+  background: rgb(0 0 0 / 0.07);
+  cursor: ew-resize;
+}
+
+.clip[aria-pressed="true"] > span {
+  box-shadow: inset 0 0 0 1px #6256f5;
+}
+
+.clip > span[data-on] {
+  background: #6256f5;
+  color: #fff;
+}
+
+.clip b {
+  font-weight: 500;
+}
+
+.clip em {
+  align-self: center;
+  overflow: hidden;
+  padding: 0 4px;
+  font-style: normal;
+  text-overflow: ellipsis;
+}
+
+@container (max-width: 190px) {
+  .clip em {
+    display: none;
+  }
+}
+
+@container (max-width: 100px) {
+  .clip > span {
+    min-width: 7px;
+    padding: 0;
+  }
+
+  .clip b {
+    display: none;
+  }
+}
+
+.moment {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  text-transform: none;
+  letter-spacing: normal;
+}
+
+.moment b {
+  color: #5046e5;
+  font-size: 14px;
+}
+
+.moment small {
+  color: #71717a;
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.rowTools {
+  display: flex;
+}
+
+.editor .timeline .rowTools button {
+  padding: 0 3px;
+  border: 0;
+  color: #a1a1aa;
+}
+
+.editor .timeline .join {
+  width: calc(100% - 16px);
+  height: 20px;
+  margin: 0 8px;
+  padding: 0;
+  border: 1px dashed #cbcbd2;
+  border-radius: 5px;
+  background: transparent;
+  color: #8a8a93;
+}
+
+.editor .timeline .leave {
+  padding: 0;
+  border: 0;
+  color: #a1a1aa;
+}
+
+/* карточки действий: наведёшь — покажет движение */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+}
+
+.editor .cards button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  overflow: hidden;
+  padding: 9px 0 5px;
+  font-size: 10px;
+}
+
+.cards i {
+  width: 30px;
+  height: 16px;
+  border-radius: 3px;
+  background: #ffc000;
+}
+
+.cards button i {
+  animation: 1.2s cubic-bezier(0.2, 0.7, 0.2, 1) infinite;
+}
+
+.cards [data-kind="fade"] i {
+  animation-name: card-fade;
+}
+
+.cards [data-kind="up"] i {
+  animation-name: card-up;
+}
+
+.cards [data-kind="left"] i {
+  animation-name: card-left;
+}
+
+.cards [data-kind="right"] i {
+  animation-name: card-right;
+}
+
+.cards [data-kind="zoom"] i {
+  animation-name: card-zoom;
+}
+
+.cards [data-kind="blur"] i {
+  animation-name: card-blur;
+}
+
+.cards [data-kind="wipe"] i {
+  animation-name: card-wipe;
+}
+
+.cards [data-kind="vanish"] i {
+  animation-name: card-vanish;
+}
+
+.cards [data-kind="change"] i {
+  background: #7c3aed;
+}
+
+.cards [data-kind="change"] i {
+  animation-name: card-change;
+}
+
+@keyframes card-fade {
+  0% {
+    opacity: 0;
+  }
+  60% {
+    opacity: 1;
+  }
+}
+
+@keyframes card-up {
+  0% {
+    opacity: 0;
+    translate: 0 14px;
+  }
+  60% {
+    opacity: 1;
+    translate: 0;
+  }
+}
+
+@keyframes card-left {
+  0% {
+    opacity: 0;
+    translate: -28px;
+  }
+  60% {
+    opacity: 1;
+    translate: 0;
+  }
+}
+
+@keyframes card-right {
+  0% {
+    opacity: 0;
+    translate: 28px;
+  }
+  60% {
+    opacity: 1;
+    translate: 0;
+  }
+}
+
+@keyframes card-zoom {
+  0% {
+    opacity: 0;
+    scale: 0.3;
+  }
+  60% {
+    opacity: 1;
+    scale: 1;
+  }
+}
+
+@keyframes card-blur {
+  0% {
+    opacity: 0;
+    filter: blur(6px);
+  }
+  60% {
+    opacity: 1;
+    filter: blur(0);
+  }
+}
+
+@keyframes card-wipe {
+  0% {
+    clip-path: inset(0 100% 0 0);
+  }
+  60% {
+    clip-path: inset(0);
+  }
+}
+
+@keyframes card-vanish {
+  60% {
+    opacity: 0;
+  }
+}
+
+@keyframes card-change {
+  60% {
+    translate: 12px;
+    rotate: 20deg;
+    scale: 1.2;
+  }
+}
+
+.panel .chosen {
+  padding: 10px;
+  border: 2px solid #6256f5;
+  border-radius: 10px;
+  background: #f7f9ff;
+}
+
+.sides2 {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.editor .sides2 button {
+  flex: 1;
+  height: 34px;
+  font-weight: 700;
+}
+
+.editor .sides2 button[aria-pressed="true"] {
+  border-color: #6256f5;
+  background: #6256f5;
+  color: #fff;
+}
+
+.slider {
+  display: grid;
+  grid-template-columns: 70px minmax(0, 1fr) 40px;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+}
+
+.slider output {
+  color: #8a8a93;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.record {
+  position: absolute;
+  z-index: 3;
+  bottom: 10px;
+  left: 50%;
+  translate: -50%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: max-content;
+  max-width: calc(100% - 24px);
+  padding: 6px 6px 6px 14px;
+  border-radius: 10px;
+  background: #111;
+  color: #fff;
+  font-size: 12px;
+}
+
+.editor .record button {
+  background: #6256f5;
+  border-color: #6256f5;
+  color: #fff;
+}
+
+.presets {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.editor .presets button {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 7px 10px;
+  text-align: left;
+}
+
+.editor .presets button[aria-pressed="true"] {
+  border-color: #6256f5;
+  box-shadow: inset 0 0 0 1px #6256f5;
+  background: #f5f4ff;
+  color: #111;
+}
+
+.presets small {
+  color: #8a8a93;
+  font-size: 11px;
+}
+
+@media (max-width: 800px) {
+  .editor {
+    grid-template: auto minmax(0, 1fr) auto auto / minmax(0, 1fr);
+  }
+
+  .stage {
+    grid-area: 2 / 1;
+  }
+
+  .timeline {
+    grid-area: 3 / 1;
+  }
+
+  .chat,
+  .inspector {
+    grid-area: 4 / 1;
+    width: auto;
+    height: 45vh;
+    border: 0;
+    border-top: 1px solid #e5e5e5;
+  }
+}
+
+/* «когда запускать» и действие целиком */
+.start {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 8px;
+  padding: 12px;
+  border-radius: 10px;
+  background: #eeecff;
+  text-align: center;
+}
+
+.whens {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.editor .whens button {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+}
+
+.editor .whens button:hover:not(:disabled) {
+  border-color: #6256f5;
+  background: #eeecff;
+}
+
+.whens small {
+  color: #71717a;
+  font-size: 11px;
+}
+
+.label {
+  margin: 12px 0 6px;
+  color: #71717a;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.props {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.editor .props button {
+  padding: 3px 9px;
+  border-radius: 99px;
+  color: #71717a;
+  font-size: 12px;
+}
+
+.editor .props button[aria-pressed="true"] {
+  border-color: #6256f5;
+  background: #e4e1ff;
+  color: #111;
+  font-weight: 600;
+}
+
+.values {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.editor .values > button {
+  padding: 4px 0;
+  font-weight: 600;
+}
+
+.editor .values > button[aria-pressed="true"] {
+  border-color: #6256f5;
+  background: #6256f5;
+  color: #fff;
+}
+
+.value {
+  display: contents;
+}
+
+.value > span {
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.value label,
+.value input {
+  min-width: 0;
+  width: 100%;
+  margin: 0;
+}
+
+.editor .value .swatch {
+  height: 28px;
+  padding: 0;
+}
+
+/* дорожка: «когда» и плеер */
+.when {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 700;
+}
+
+.when select {
+  height: 30px;
+  padding: 0 6px;
+  border: 1px solid #d0d0d0;
+  border-radius: 6px;
+  background: #fff;
+  font: inherit;
+}
+
+.player {
+  display: flex;
+  gap: 4px;
+}
+
+.editor .timeline .player button {
+  min-width: 30px;
+  height: 30px;
+  padding: 0 6px;
+}
+
+.editor .timeline .player .run {
+  width: 30px;
+  border-color: #6256f5;
+  border-radius: 50%;
+  background: #6256f5;
+  color: #fff;
+}
+
+.editor .timeline .clip:not([aria-pressed="true"]) {
+  border-color: transparent;
+  background: var(--clip, #e9e9ed);
+}
+
+.editor .value .swatch {
+  color: #71717a;
+  font-size: 11px;
+}
+
+/* верхние плашки */
+.pill {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 7px;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: var(--card-shadow);
+}
+
+.where > a {
+  padding: 0 6px;
+  color: inherit;
+  font-size: 20px;
+  text-decoration: none;
+}
+
+.editor .bar .pill button:not([aria-pressed="true"]):not(.send) {
+  background: transparent;
+}
+
+.editor .bar .pill .send {
+  padding: 6px 14px;
+}
+
+.editor .bar .pill .menu button {
+  display: block;
+  width: 100%;
+}
+
+/* левая панель: слои и чат */
+.left {
+  grid-area: 2 / 1 / 4 / 2;
+  display: flex;
+  flex-direction: column;
+  width: 232px;
+  min-height: 0;
+  overflow: hidden;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: var(--card-shadow);
+  font-size: 13px;
+}
+
+.layers {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 8px;
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  padding: 8px;
+  border: 0;
+}
+
+.tree {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.layer {
+  display: flex;
+  align-items: center;
+}
+
+.layer[data-top] {
+  font-weight: 600;
+}
+
+.editor .layers .fold {
+  flex: none;
+  width: 20px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--dim);
+}
+
+.fold svg {
+  width: 13px;
+  height: 13px;
+}
+
+.editor .layers .layerName {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  gap: 7px;
+  min-width: 0;
+  height: 28px;
+  padding: 0 7px;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  font-weight: inherit;
+}
+
+.editor .layers .layerName:hover {
+  background: var(--soft);
+}
+
+.editor .layers .layerName[aria-current="true"] {
+  background: #eeecff;
+  color: #5046e5;
+}
+
+.layerName svg {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  opacity: 0.6;
+}
+
+.layerName span {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.adding {
+  max-height: 55%;
+  overflow-y: auto;
+}
+
+.split {
+  margin: 20px 0 0;
+  border: 0;
+  border-top: 1px solid #ececf0;
+}
+
+.editor .bar .test {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+}
+
+/* кнопки, которые должны читаться как текст */
+.editor .timeline .timelineRow:not([data-chosen]) .timelineName,
+.editor .timeline .rowTools button,
+.editor .crumbs button,
+.editor .reset,
+.editor .menu button {
+  background: transparent;
+}
+
+/* ---- вид редактора: системный шрифт, мягкие поля, без рамок ---- */
+.editor {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, system-ui, sans-serif;
+  font-size: 13px;
+  line-height: 1.4;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* сайт даёт заголовкам свой Graphik: в редакторе шрифт один на всё */
+.editor h1,
+.editor h2,
+.editor h3 {
+  font-family: inherit;
+}
+
+.inspector,
+.left {
+  font-size: 12px;
+}
+
+.editor input[type="number"],
+.editor input[type="text"],
+.editor textarea,
+.editor select {
+  border: 1px solid transparent;
+  border-radius: 9px;
+  background-color: var(--soft);
+  color: inherit;
+  font: inherit;
+}
+
+.editor input[type="number"],
+.editor input[type="text"],
+.editor select {
+  height: 30px;
+  padding: 0 9px;
+}
+
+.editor input:focus-visible,
+.editor textarea:focus-visible,
+.editor select:focus-visible,
+.editor button:focus-visible {
+  outline: 2px solid #6256f5;
+  outline-offset: 1px;
+}
+
+.editor input[type="number"] {
+  appearance: textfield;
+}
+
+.editor input[type="number"]::-webkit-inner-spin-button {
+  appearance: none;
+}
+
+.editor input[type="checkbox"] {
+  width: 15px;
+  height: 15px;
+  accent-color: #6256f5;
+}
+
+/* заголовки панели — обычными буквами */
+.panel h3,
+.label {
+  color: #16171a;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.editor .reset {
+  display: flex;
+  color: var(--dim);
+}
+
+.reset svg {
+  width: 14px;
+  height: 14px;
+}
+
+.editor .crumbs button {
+  padding: 2px 4px;
+  color: var(--dim);
+}
+
+.editor .crumbs button[aria-current] {
+  color: #16171a;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* кружки цвета видны и на белом */
+.editor .swatches button {
+  width: 24px;
+  height: 24px;
+  border: 1px solid rgb(0 0 0 / 0.14);
+}
+
+/* выбор из вариантов и шаг размера — одна дорожка, как вкладки, а не россыпь серых кнопок */
+.choice,
+.stepper {
+  gap: 2px;
+  padding: 2px;
+  border-radius: 10px;
+  background: var(--soft);
+}
+
+.editor .choice button,
+.editor .stepper button {
+  min-height: 28px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  font-size: 12px;
+}
+
+.editor .choice.icons button {
+  height: 28px;
+}
+
+.editor .choice button:hover:not(:disabled),
+.editor .stepper button:hover:not(:disabled) {
+  background: rgb(255 255 255 / 0.65);
+}
+
+.editor .choice button[aria-pressed="true"] {
+  background: #fff;
+  color: #5046e5;
+  box-shadow: 0 1px 3px rgb(20 22 40 / 0.14);
+}
+
+.panel .choice + .choice,
+.panel details .choice + .choice,
+.stepper + .line,
+.line + .choice {
+  margin-top: 6px;
+}
+
+.swatches + .choice,
+.swatches + .warning {
+  margin-top: 10px;
+}
+
+.editor .stepper input[type="number"] {
+  height: 28px;
+  background: transparent;
+  text-align: center;
+}
+
+.editor .line > label input[type="number"] {
+  height: 32px;
+  text-align: center;
+}
+
+.editor input::placeholder {
+  color: #9a9ea8;
+}
+
+/* что добавить: плитки со значками одного размера */
+.kinds {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 5px;
+}
+
+.editor .kinds button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  min-width: 0;
+  height: 48px;
+  padding: 4px;
+  font-size: 11px;
+  line-height: 1.2;
+}
+
+.ready {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px;
+}
+
+.editor .ready button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 30px;
+  padding: 0 8px;
+  background: transparent;
+  font-size: 12px;
+  text-align: left;
+}
+
+.editor .ready button:hover:not(:disabled),
+.editor .kinds button:hover:not(:disabled) {
+  background: #eeecff;
+  color: #5046e5;
+}
+
+.kinds svg,
+.ready svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* «когда запускать» */
+.start {
+  padding: 14px 10px;
+  border-radius: 12px;
+}
+
+.start b {
+  font-size: 13px;
+}
+
+.editor .whens .trigger {
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 10px;
+  border: 0;
+  border-radius: 11px;
+}
+
+.trigger > svg {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  color: #6256f5;
+}
+
+.trigger > span {
+  display: flex;
+  flex-direction: column;
+}
+
+.panel details > summary {
+  padding: 4px 0;
+  color: #5046e5;
+  font-weight: 600;
+  text-align: center;
+  list-style: none;
+}
+
+.panel details > summary::-webkit-details-marker {
+  display: none;
+}
+
+.panel details > summary::after {
+  content: " ▾";
+}
+
+.panel details[open] > summary::after {
+  content: " ▴";
+}
+
+/* действие — без рамки: это и есть вся панель */
+.panel .chosen {
+  margin-inline: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+.moment b {
+  color: #16171a;
+  font-size: 13px;
+}
+
+.editor .props button {
+  border: 1px solid transparent;
+  background: transparent;
+  box-shadow: inset 0 0 0 1px #e4e5ea;
+}
+
+.editor .props button[aria-pressed="true"] {
+  border-color: transparent;
+  background: var(--soft);
+  box-shadow: none;
+  color: #16171a;
+}
+
+.select select {
+  width: 160px;
+}
+
+/* меню у элемента — светлое, как остальные плашки */
+.tools {
+  gap: 1px;
+  border-radius: 11px;
+  background: #fff;
+  box-shadow: var(--card-shadow);
+}
+
+.editor .tools button {
+  color: #16171a;
+}
+
+.editor .tools button:hover:not(:disabled),
+.editor .tools button[aria-expanded="true"] {
+  background: var(--soft);
+}
+
+.popup,
+.adder,
+.answer,
+.dialog {
+  border: 0;
+  border-radius: 14px;
+  box-shadow: 0 12px 40px rgb(20 22 40 / 0.2), 0 0 0 1px rgb(20 22 40 / 0.05);
+}
+
+/* страница лежит карточкой, под ней панель добавления */
+.stage {
+  overflow: hidden;
+  background: transparent;
+}
+
+.stage iframe {
+  box-shadow: 0 14px 40px rgb(20 22 40 / 0.14);
+}
+
+.dock {
+  position: absolute;
+  bottom: 4px;
+  left: 50%;
+  z-index: 4;
+  display: flex;
+  gap: 3px;
+  min-width: 0;
+  margin: 0;
+  padding: 5px;
+  border: 0;
+  border-radius: 13px;
+  background: #fff;
+  box-shadow: var(--card-shadow);
+  translate: -50%;
+}
+
+.editor .dock > button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 32px;
+  padding: 0;
+  background: transparent;
+}
+
+.editor .dock > button:hover:not(:disabled) {
+  background: var(--soft);
+}
+
+.editor .dock .spark {
+  color: #6256f5;
+}
+
+.dockPictures {
+  position: absolute;
+  bottom: 52px;
+  left: 50%;
+  width: 300px;
+  max-height: 320px;
+  overflow-y: auto;
+  padding: 10px;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 12px 40px rgb(20 22 40 / 0.2);
+  translate: -50%;
+}
+
+/* дорожка */
+.timelineHead strong,
+.when {
+  font-weight: 600;
+}
+
+.editor .when select {
+  border: 1px solid transparent;
+  border-radius: 9px;
+  background-color: var(--soft);
+  font-weight: 600;
+}
+
+.editor .timeline .player .run {
+  width: 34px;
+  height: 34px;
+  border: 0;
+}
+
+.editor .timeline .timelineName {
+  border-radius: 8px;
+  font-weight: 600;
+}
+
+.editor .timeline .timelineRow:not([data-chosen]) .timelineName {
+  font-weight: 500;
+}
+
+.lane {
+  height: 24px;
+  border-bottom: 1px solid var(--soft);
+  background: none;
+}
+
+.editor .timeline .clip {
+  top: 2px;
+  bottom: 2px;
+  border-radius: 7px;
+}
+
+/* края полоски — тонкие ручки; подписи «начало» и «конец» только у выбранной */
+.clip > span {
+  justify-content: center;
+  min-width: 10px;
+  padding: 0 4px;
+  background: transparent;
+}
+
+.clip > span::before {
+  content: "";
+  width: 2px;
+  height: 10px;
+  border-radius: 2px;
+  background: currentColor;
+  opacity: 0.35;
+}
+
+.clip b {
+  display: none;
+}
+
+.clip[aria-pressed="true"] > span {
+  box-shadow: none;
+}
+
+.clip[aria-pressed="true"] > span::before {
+  display: none;
+}
+
+.clip[aria-pressed="true"] b {
+  display: inline;
+}
+
+.clip[aria-pressed="true"] > span[data-on] {
+  background: #6256f5;
+}
+
+.editor .timeline .join {
+  height: 24px;
+  border: 0;
+  border-bottom: 1px solid var(--soft);
+  border-radius: 0;
+  background: transparent;
+  color: transparent;
+}
+
+.editor .timeline .timelineRow:hover .join,
+.editor .timeline .join:focus-visible {
+  color: var(--dim);
+}
+
+.popup .kinds,
+.adder .kinds {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.editor .ready span {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.editor input[type="number"],
+.editor input[type="text"] {
+  color: #16171a;
+}
+
+.editor .timeline {
+  max-height: max(220px, 30vh);
+}
+
+.panel .chosen + .wide {
+  margin-top: 16px;
+}
+
+.panel .wide + .wide {
+  margin-top: 4px;
+}
+
+/* в узкой левой панели готовые блоки — в один столбец, значки не сжимаются */
+.adding .ready {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.editor .adding .kinds button {
+  height: 58px;
+}
+
+.kinds svg,
+.ready svg {
+  flex: none;
+}
+
+/* мои эффекты: та же карточка, что у готовых, с названием и крестиком */
+.mine {
+  position: relative;
+  min-width: 0;
+}
+
+.editor .mine > button:first-child {
+  width: 100%;
+  padding-inline: 4px;
+}
+
+.mine span {
+  max-width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.mine small {
+  color: var(--dim);
+}
+
+.editor .mine .drop {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  padding: 0 5px;
+  border: 0;
+  background: transparent;
+  color: var(--dim);
+  opacity: 0;
+}
+
+.editor .mine:hover .drop,
+.editor .mine .drop:focus-visible {
+  background: #fff;
+  opacity: 1;
+}
+
+.editor .keep {
+  margin: 16px 0 4px;
+  background: #eeecff;
+  color: #5046e5;
+  font-weight: 600;
+}
+
+.kept {
+  margin: 16px 0 8px;
+  color: #5046e5;
+  text-align: center;
+}
+
+.naming {
+  display: flex;
+  gap: 4px;
+  margin: 16px 0 4px;
+}
+
+.naming input {
+  flex: 1;
+  min-width: 0;
+}
+
+.panel .check + .choice,
+.panel .choice + .line {
+  margin-top: 8px;
+}
+
+/* ---- шрифт, тень, ползунки */
+.editor .font {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  margin-bottom: 4px;
+  padding: 7px 10px;
+  border-radius: 8px;
+  background: var(--soft);
+  font-size: 15px;
+  text-align: left;
+}
+
+.font b {
+  font-weight: 400;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.fontList {
+  max-height: 320px;
+  overflow-y: auto;
+  margin-bottom: 8px;
+  padding: 4px;
+  border: 1px solid rgb(0 0 0 / 0.1);
+  border-radius: 10px;
+}
+
+.fontList small {
+  display: block;
+  padding: 8px 8px 2px;
+  color: var(--dim);
+  font-size: 11px;
+}
+
+.editor .fontList button {
+  display: block;
+  width: 100%;
+  padding: 5px 8px;
+  border-radius: 6px;
+  background: none;
+  font-size: 15px;
+  text-align: left;
+}
+
+.editor .fontList button:hover {
+  background: var(--soft);
+}
+
+.editor .fontList button[aria-pressed="true"] {
+  background: #eeecff;
+  color: #5046e5;
+}
+
+.range {
+  display: block;
+  margin-top: 8px;
+  font-size: 12px;
+  color: #555;
+}
+
+.range span {
+  display: flex;
+  justify-content: space-between;
+}
+
+.range output {
+  color: var(--dim);
+  font-variant-numeric: tabular-nums;
+}
+
+.range input {
+  width: 100%;
+  margin: 2px 0 0;
+  accent-color: #6256f5;
+}
+
+.shades {
+  display: flex;
+  gap: 4px;
+}
+
+.editor .shades button {
+  display: grid;
+  flex: 1;
+  place-items: center;
+  height: 40px;
+  border-radius: 8px;
+  background: var(--soft);
+}
+
+.editor .shades button[aria-pressed="true"] {
+  outline: 2px solid #6256f5;
+}
+
+.shades i {
+  width: 18px;
+  height: 18px;
+  border-radius: 4px;
+  background: #fff;
+}
+
+.shades i[data-none] {
+  background: none;
+  border: 1px dashed #a5a9b3;
+}
+
+.range + .swatches,
+.range ~ .swatches {
+  margin-top: 10px;
+}
+
+.line + .stepper,
+.hint + .stepper,
+.stepper + .choice {
+  margin-top: 4px;
+}

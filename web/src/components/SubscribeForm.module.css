@@ -1,0 +1,46 @@
+.form {
+  max-width: 420px;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.row input {
+  flex: 1 1 180px;
+  min-width: 0;
+  min-height: 46px;
+  padding: 0 14px;
+  border: 1px solid rgb(0 0 0 / 0.2);
+  border-radius: 4px;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+}
+
+.message {
+  min-height: 22px;
+  margin-top: 6px;
+  font-size: 14px;
+}
+
+.compact .row {
+  flex-wrap: nowrap;
+  gap: 0;
+}
+
+.compact input {
+  flex: 1;
+  min-height: 42px;
+  padding: 5px 10px;
+  border-color: #000;
+  background: rgb(0 0 0 / 0.5);
+  color: #fff;
+}
+
+.compact button {
+  min-height: 42px;
+  padding: 10px 13px;
+}

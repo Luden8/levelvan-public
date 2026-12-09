@@ -1,0 +1,67 @@
+.bloggers {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 48px;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 64px 16px;
+  color: #222;
+  font: 16px/1.55 var(--font-main);
+}
+
+.bloggers figure {
+  position: relative;
+  flex: none;
+  width: 280px;
+  margin: 0;
+  padding: 10px;
+  background: #111;
+  transform: rotate(-5deg);
+}
+
+.bloggers img {
+  display: block;
+}
+
+.bloggers figcaption {
+  position: absolute;
+  right: 20px;
+  bottom: 20px;
+  left: 20px;
+  color: #fff;
+  font: 500 20px/1.15 var(--font-head);
+  text-shadow: 1px 1px 2px rgb(0 0 0 / 0.7);
+}
+
+.bloggers div {
+  max-width: 560px;
+}
+
+.bloggers h2 {
+  display: inline-block;
+  margin-bottom: 24px;
+  border-bottom: 4px solid var(--yellow);
+  font-size: 44px;
+}
+
+.bloggers p {
+  margin-bottom: 16px;
+}
+
+.bloggers a {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 14px 20px;
+  border-radius: 4px;
+  background: var(--yellow-soft);
+  font: 500 16px var(--font-head);
+  text-transform: uppercase;
+}
+
+@media (max-width: 767px) {
+  .bloggers {
+    flex-direction: column;
+    gap: 32px;
+  }
+}

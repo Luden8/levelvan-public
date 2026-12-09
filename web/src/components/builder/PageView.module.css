@@ -1,0 +1,223 @@
+.page {
+  container-type: inline-size;
+  overflow-x: clip;
+  font-family: var(--font-head);
+  line-height: 1.2;
+}
+
+/* --u: длина одного пикселя макета на этом экране. */
+.canvas {
+  --u: 1px;
+  /* пиксель макета на полотне: 1280, 820 и 390 в ширину соответственно (см. board.ts) */
+  --s: min(calc(100cqw / 1280), 1.5px);
+  --accent: var(--yellow);
+}
+
+@container (max-width: 1023px) {
+  .canvas {
+    --s: calc(100cqw / 820);
+  }
+}
+
+@container (max-width: 639px) {
+  .canvas {
+    --s: calc(100cqw / 390);
+  }
+}
+
+@container (max-width: 1199px) {
+  .canvas {
+    --u: calc(100cqw / 1200);
+  }
+}
+
+/* Ниже у макета свои раскладки: планшет 640 и телефон 320, без масштабирования. */
+@container (max-width: 1023px) {
+  .canvas {
+    --u: 1px;
+  }
+}
+
+.box {
+  position: relative;
+}
+
+/* Полотно: элементы занимают свои ячейки целиком и могут накладываться. */
+.board {
+  /* ряды держат свою высоту: свободное место остаётся внизу, а не раздаётся им,
+     иначе в соседних карточках одно и то же вставало бы на разной высоте */
+  align-content: start;
+  font-size: calc(16 * var(--s));
+}
+
+/* Сцена: полотно во весь экран стоит на месте, пока прокрутка идёт по дорожке и ведёт кадры. */
+.track {
+  position: relative;
+  height: calc(100svh + var(--lv-length) * 90svh);
+}
+
+.stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: clip;
+  align-content: center;
+  /* всё должно влезть в экран и по ширине, и по высоте */
+  --s: min(calc(100cqw / 1280), calc(100svh / var(--lv-h, 720)), 1.5px);
+}
+
+@container (max-width: 1023px) {
+  .stage {
+    --s: min(calc(100cqw / 820), calc(100svh / var(--lv-h, 720)));
+  }
+}
+
+@container (max-width: 639px) {
+  .stage {
+    --s: min(calc(100cqw / 390), calc(100svh / var(--lv-h, 720)));
+  }
+}
+
+/* В редакторе сцена не тянется на несколько экранов и ничего не прилипает: момент дорожки выбирают
+   ползунком, а спрятанное в нём видно бледно, чтобы его можно было взять. */
+:global(html[data-lv-picking]) .canvas {
+  --lv-pin: relative;
+  --lv-pin-top: auto;
+  --lv-ghost: 0.18;
+  --lv-vis: visible;
+}
+
+:global(html[data-lv-picking]) .track {
+  height: auto;
+}
+
+:global(html[data-lv-picking]) .stage {
+  position: relative;
+}
+
+
+/* Картинка не задаёт высоту ряда, а заполняет отведённые ячейки. */
+.board > img,
+.board > iframe {
+  width: 100%;
+  height: 100%;
+  min-height: calc(80 * var(--s));
+  max-width: none;
+  contain: size;
+}
+
+.board > img[data-kind="drawing"] {
+  object-fit: contain;
+}
+
+.board > a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.text {
+  margin: 0;
+  /* у заголовков на сайте свой шрифт, а здесь он идёт от блока, где его выбрали */
+  font-family: inherit;
+  /* без поддельной жирности: у акцентных шрифтов начертание одно */
+  font-synthesis: none;
+  font-size: inherit;
+  font-weight: inherit;
+  line-height: inherit;
+  white-space: pre-line;
+}
+
+.text em {
+  color: var(--accent);
+  font-style: normal;
+}
+
+.image {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+/* кнопке-ссылке нужны ширина и поля сверху и снизу */
+.link {
+  display: inline-block;
+}
+
+.frame {
+  display: block;
+  width: 100%;
+  height: 320px;
+  border: 0;
+}
+
+.buy {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  max-width: 100%;
+}
+
+.buy > a:first-child {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 1 188px;
+  min-width: 0;
+  height: 50px;
+  padding-inline: 8px;
+  border-radius: 4px;
+  white-space: nowrap;
+  background: #ffc000;
+  color: #111;
+  font: 500 16px var(--font-head);
+}
+
+/* Значок красится в цвет текста секции: виден и на белом, и на чёрном. */
+.buy > a:last-child {
+  position: relative;
+  flex: none;
+  width: 50px;
+  height: 50px;
+  border: 2px solid #ffc000;
+  border-radius: 4px;
+}
+
+.buy > a:last-child::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: currentColor;
+  mask: url("/brand/gift.svg") center / 22px no-repeat;
+}
+
+/* Сердечко в карточках лежит в углу; здесь это кнопка в ряду. */
+.buy > div {
+  position: static;
+}
+
+.buy > div button {
+  display: grid;
+  place-items: center;
+  width: 50px;
+  height: 50px;
+  border: 2px solid #ffc000;
+  border-radius: 4px;
+  color: #ffc000;
+  filter: none;
+}
+
+/* пока скрипт не расставил начало анимаций, спрятанное не должно мелькнуть; не запустится — покажем */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .page:not([data-ready]) [data-wait] {
+    opacity: 0;
+    animation: lv-show 0s 4s forwards;
+  }
+}
+
+@keyframes lv-show {
+  to {
+    opacity: 1;
+  }
+}

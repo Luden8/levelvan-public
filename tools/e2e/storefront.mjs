@@ -1,0 +1,77 @@
+import { chromium } from 'playwright-core';
+const base = 'http://127.0.0.1:3100';
+const b = await chromium.launch({ channel: 'chrome' });
+let failed = 0;
+const check = (name, ok, extra = '') => { if (!ok) failed++; console.log(ok ? 'PASS' : 'FAIL', name, extra); };
+const errors = [];
+const p = await b.newPage({ viewport: { width: 1440, height: 900 } });
+p.setDefaultTimeout(10000);
+p.on('pageerror', e => errors.push(e.message));
+p.on('console', m => m.type() === 'error' && !/status of 404/.test(m.text()) && errors.push(m.text()));
+const visibleCards = () => p.evaluate(() => [...document.querySelectorAll('[data-belt]:not([data-belt=""]) article')].filter(a => a.offsetParent).length);
+await p.goto(base + '/', { waitUntil: 'networkidle' });
+const all = await visibleCards();
+await p.getByRole('button', { name: 'Искусство', exact: true }).first().click();
+const art = await visibleCards();
+check('topic chips filter belts', art > 0 && art < all, `all=${all} art=${art}`);
+await p.getByRole('button', { name: 'все направления' }).first().click();
+check('chips reset', (await visibleCards()) === all);
+await p.getByRole('button', { name: 'Условия скидок' }).click();
+check('promo bar explains tiers', await p.getByText('3 курса и больше: −50%').isVisible());
+await p.getByRole('button', { name: /В избранное/ }).first().click();
+check('guest favorite asks to log in', await p.getByRole('dialog').getByRole('heading', { name: 'Войти' }).waitFor().then(() => true, () => false));
+await p.keyboard.press('Escape');
+const card = p.locator('main article').first();
+await card.hover();
+await card.getByRole('button', { name: 'Добавить в корзину' }).click();
+await p.waitForURL(/\/cart$/);
+check('add to cart from card', await p.getByRole('link', { name: 'Корзина, курсов: 1' }).first().isVisible());
+await p.goto(base + '/category/art', { waitUntil: 'networkidle' });
+const rec = p.locator('#recordings article').first();
+await rec.getByRole('link').first().click();
+await p.waitForURL(/\/lectures\/show\/\d+$/);
+await p.getByRole('button', { name: 'Купить', exact: true }).waitFor();
+check('recording page opens', (await p.locator('.lv-legacy').count()) === 1);
+await p.getByRole('button', { name: 'Купить', exact: true }).first().click();
+await p.waitForURL(/\/cart$/);
+check('recording in cart does not raise course tier', await p.getByRole('link', { name: 'Корзина, курсов: 2' }).first().isVisible() && (await p.locator('li[aria-current="step"]').innerText()).includes('35'));
+await p.goto(base + '/', { waitUntil: 'networkidle' });
+await p.getByRole('button', { name: 'Поиск по курсам' }).click();
+await p.getByRole('dialog').getByRole('searchbox').fill('икона');
+await p.getByRole('dialog').getByRole('button', { name: 'Найти' }).click();
+await p.waitForURL(/\/search\?query=/);
+await p.getByRole('heading', { name: 'Результаты поиска' }).waitFor();
+check('search dialog leads to results and closes', (await p.locator('main article').count()) > 0 && (await p.getByRole('dialog').count()) === 0);
+await p.getByRole('button', { name: 'Поиск по курсам' }).click();
+await p.keyboard.press('Escape');
+check('Esc closes dialog', (await p.getByRole('dialog').count()) === 0);
+await p.getByRole('banner').getByRole('button', { name: 'Войти' }).click();
+await p.getByRole('dialog').getByRole('button', { name: 'Напомнить пароль' }).click();
+await p.getByRole('dialog').getByLabel('Email').fill('a@example.com');
+await p.getByRole('dialog').getByRole('button', { name: 'Отправить' }).click();
+check('password reset answers the same for any address', await p.getByText('Если такой адрес зарегистрирован').waitFor().then(() => true, () => false));
+await p.mouse.click(30, 450);
+check('click outside closes dialog', (await p.getByRole('dialog').count()) === 0);
+await p.goto(base + '/courses');
+check('/courses leads to catalog', p.url().endsWith('/bigcourses'), p.url());
+check('unknown topic is 404', (await p.goto(base + '/category/nope')).status() === 404);
+for (const path of ['/bigcourses', '/category/art', '/gift', '/page/corporate', '/lecturers']) check(path, (await p.goto(base + path)).status() === 200);
+for (const width of [320, 390, 800, 1024, 1440]) {
+  await p.setViewportSize({ width, height: 800 });
+  const bad = [];
+  for (const path of ['/', '/bigcourses', '/category/art', '/courses/artistscourse', '/cart']) {
+    await p.goto(base + path, { waitUntil: 'domcontentloaded' });
+    const o = await p.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+    if (o > 0) bad.push(`${path}:${o}`);
+  }
+  check(`no horizontal scroll at ${width}`, bad.length === 0, bad.join(' '));
+}
+await p.setViewportSize({ width: 390, height: 800 });
+for (const path of ['/', '/category/art']) {
+  await p.goto(base + path, { waitUntil: 'networkidle' });
+  const rows = await p.evaluate(() => [...document.querySelectorAll('section[class*="row"] > :last-child')].map(r => ({ first: Math.round(r.firstElementChild.getBoundingClientRect().left), scroll: r.scrollLeft, wide: r.scrollWidth > r.clientWidth })));
+  check(`mobile rows start at the first card ${path}`, rows.length > 0 && rows.every(r => r.first >= 0 && r.first < 60 && r.scroll === 0), JSON.stringify(rows.filter(r => r.first < 0 || r.first >= 60).slice(0, 2)) + ` rows=${rows.length}`);
+}
+check('no console errors', errors.length === 0, errors.slice(0, 3).join(' | '));
+await b.close();
+console.log(failed ? `${failed} FAILED` : 'ALL PASSED');

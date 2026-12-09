@@ -1,0 +1,128 @@
+.footer {
+  overflow: hidden;
+  margin-top: 40px;
+  padding-top: 100px;
+  color: #fff;
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.body {
+  position: relative;
+  min-height: 310px;
+}
+
+/* Наклонный тёмный фон оригинала. */
+.body::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: #1c1c1c;
+  transform: rotate(-3deg) translateY(-45px);
+}
+
+.grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  max-width: 970px;
+  margin-inline: auto;
+  padding: 0 8px;
+}
+
+.grid > * {
+  padding: 0 8px;
+}
+
+.grid h4 {
+  margin: 0 0 16px;
+  color: #6c757d;
+  font: 400 12px/18px var(--font-head);
+}
+
+.grid a:hover {
+  color: var(--yellow);
+}
+
+.logo {
+  display: block;
+  width: 154px;
+  height: 162px;
+  margin: -85px 0 -16px;
+  background: url("/brand/logo-footer.svg") center / contain no-repeat;
+}
+
+.about a {
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.links,
+.social {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  font-family: var(--font-head);
+  line-height: 1.75;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.links h4,
+.social h4 {
+  letter-spacing: 0.6px;
+}
+
+.links a,
+.social a {
+  margin-bottom: 15px;
+}
+
+.social a {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.subscribe p {
+  margin-bottom: 16px;
+}
+
+@media (max-width: 767px) {
+  .grid {
+    grid-template-columns: 2fr 1fr;
+    row-gap: 24px;
+  }
+
+  .subscribe {
+    grid-column: 1 / -1;
+    grid-row: 1;
+  }
+
+  .about {
+    display: flex;
+    grid-column: 1 / -1;
+    flex-direction: row-reverse;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .logo {
+    flex: none;
+    width: 70px;
+    height: 74px;
+    margin: 0;
+  }
+
+  .social h4,
+  .social span {
+    display: none;
+  }
+
+  .social {
+    align-items: center;
+  }
+}

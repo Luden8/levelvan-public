@@ -1,0 +1,43 @@
+.stats {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  min-height: 80px;
+  margin: 0;
+  padding: 12px max(16px, (100% - 1170px) / 2);
+  background: var(--soft);
+  list-style: none;
+  font: 500 16px/1.3 var(--font-main);
+  color: #333;
+}
+
+.stats li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.stats svg {
+  flex: none;
+  color: var(--yellow);
+}
+
+@media (max-width: 767px) {
+  .stats {
+    align-items: flex-start;
+    padding: 16px 8px;
+    font-size: 12px;
+    text-align: center;
+  }
+
+  .stats li {
+    flex: 1;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .stats svg {
+    width: 24px;
+    height: 24px;
+  }
+}

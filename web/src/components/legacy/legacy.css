@@ -1,0 +1,19 @@
+/* Наши классы с теми же именами, что у Bootstrap, не должны менять перенесённую вёрстку. */
+.lv-legacy {
+  /* карточки у них «плавают»: контейнер должен охватывать их по высоте */
+  display: flow-root;
+  overflow-x: clip;
+  line-height: 1.5;
+}
+
+.lv-legacy .btn {
+  min-height: 0;
+}
+
+.lv-legacy .section {
+  padding-block: 0;
+}
+
+.lv-legacy [data-lv-href] {
+  cursor: pointer;
+}

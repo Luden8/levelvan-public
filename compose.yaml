@@ -1,0 +1,22 @@
+name: levelvan
+
+services:
+  db:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_USER: levelvan
+      # Пароль только для локальной разработки: порт открыт лишь на этом компьютере.
+      POSTGRES_PASSWORD: levelvan_dev
+      POSTGRES_DB: levelvan
+    ports:
+      - "127.0.0.1:5440:5432"
+    volumes:
+      - db:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U levelvan -d levelvan"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+volumes:
+  db:

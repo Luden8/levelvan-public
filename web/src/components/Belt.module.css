@@ -1,0 +1,61 @@
+/* Отступы и кегли сняты с оригинала. */
+.belt {
+  padding-top: 63px;
+  scroll-margin-top: 16px;
+}
+
+.title,
+.topic {
+  overflow-wrap: break-word;
+}
+
+.title {
+  margin-bottom: 32px;
+  font-size: 36px;
+  line-height: 1;
+}
+
+.topic {
+  margin-bottom: 17px;
+  font-size: 48px;
+  line-height: 62px;
+}
+
+.belt[data-belt]:not([data-belt=""]) {
+  padding-top: 71px;
+}
+
+@media (max-width: 640px) {
+  .title,
+  .topic {
+    text-align: center;
+  }
+
+  .topic {
+    font-size: 36px;
+    line-height: 47px;
+  }
+
+  .row .title,
+  .row .topic {
+    text-align: left;
+  }
+
+  /* лента внутри подборки прокручивается сама, страница вбок не едет */
+  .row > :last-child {
+    display: flex;
+    /* центрирование сетки спрятало бы начало ленты за левым краем */
+    justify-content: flex-start;
+    gap: 32px;
+    margin-inline: -16px;
+    padding: 4px 12px 12px;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    scroll-padding-inline: 12px;
+  }
+
+  .row > :last-child > * {
+    flex: none;
+    scroll-snap-align: start;
+  }
+}

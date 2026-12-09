@@ -1,0 +1,61 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: min(420px, 100% - 32px);
+  margin: 48px auto;
+  padding: 32px 28px;
+  border-radius: 10px;
+  box-shadow: var(--shadow);
+}
+
+.card h1 {
+  font-size: 30px;
+  text-align: center;
+}
+
+.card label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.card input:not([type="checkbox"], [type="radio"], [type="hidden"]) {
+  min-height: 46px;
+  padding: 0 14px;
+  border: 1px solid #d0d0d0;
+  border-radius: 4px;
+  font: inherit;
+  font-weight: 400;
+}
+
+.card .check {
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 10px;
+  font-weight: 400;
+}
+
+.check input {
+  width: 18px;
+  height: 18px;
+  margin: 1px 0 0;
+  accent-color: var(--yellow);
+}
+
+.error {
+  min-height: 21px;
+  color: #b3202f;
+  font-size: 14px;
+}
+
+.switch {
+  font-size: 14px;
+  text-align: center;
+}
+
+.switch a {
+  border-bottom: 2px solid var(--yellow);
+}

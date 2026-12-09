@@ -1,0 +1,153 @@
+.page {
+  max-width: 970px;
+  margin: 0 auto;
+  padding: 48px 8px;
+}
+
+.page h1 {
+  margin-bottom: 40px;
+  font-size: 48px;
+}
+
+.filters {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 20px;
+  align-items: center;
+  margin-bottom: 40px;
+  font: 500 12px var(--font-head);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.filters > div,
+.filters nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.filters button,
+.filters select {
+  padding: 5px 8px;
+  border: 0;
+  border-radius: 3px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.filters button[aria-pressed="true"] {
+  background: var(--yellow);
+}
+
+.filters nav a {
+  padding: 4px;
+}
+
+.filters nav a:hover {
+  background: var(--soft);
+}
+
+.day {
+  scroll-margin-top: 16px;
+  padding-block: 24px 48px;
+  border-bottom: 2px dotted #ddd;
+}
+
+.day h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 56px;
+  font-size: 14px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.day h2 b {
+  padding: 8px 12px;
+  background: #e5e5e5;
+  font-size: 40px;
+  font-weight: 500;
+}
+
+.day h2 em {
+  display: block;
+  color: var(--yellow);
+  font-style: normal;
+}
+
+.day ul {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 80px 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--font-head);
+}
+
+.when,
+.tags {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin-block: 18px 12px;
+}
+
+.tags span {
+  color: #999;
+}
+
+.tags strong {
+  padding: 0 8px;
+  background: #eee;
+}
+
+.day h3 {
+  margin-bottom: 20px;
+  font-size: 24px;
+  line-height: 1.35;
+}
+
+.who {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.place {
+  color: #666;
+  font-size: 14px;
+}
+
+@media (max-width: 860px) {
+  .day ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .filters {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .day ul {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .page h1 {
+    font-size: 34px;
+  }
+}

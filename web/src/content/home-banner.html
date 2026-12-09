@@ -1,0 +1,77 @@
+<style>
+  .bf26 { position: relative; overflow: hidden; background: #000; color: #fff; font-family: Graphik, sans-serif; }
+  .bf26-pic { position: absolute; top: 0; bottom: 0; left: max(calc(50% - 40px), 680px); width: 550px;
+    background: url("/media/banner/bf2026mainadesktop.webp") center / 100% 100% no-repeat;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 16%, #000 94%, transparent 100%);
+    mask-image: linear-gradient(90deg, transparent 0, #000 16%, #000 94%, transparent 100%); }
+  .bf26-in { position: relative; max-width: 1280px; margin: 0 auto; padding: 0 16px; height: 330px;
+    display: flex; align-items: center; }
+  .bf26-col { width: 90%; max-width: 1152px; margin: 0 auto; }
+  .bf26-title { margin: 0; font-weight: 700; font-size: 56px; line-height: 1; letter-spacing: -.005em;
+    text-transform: uppercase; color: #fff;
+    text-shadow: 0 0 6px rgba(255,63,176,.55), 0 0 22px rgba(255,63,176,.45), 0 0 46px rgba(170,60,255,.35); }
+  .bf26-sub { margin: 10px 0 0; font-weight: 500; font-size: 20px; line-height: 1.3; color: #fff; }
+  .bf26-slogan { display: block; width: 548px; max-width: none; height: auto;
+    margin: -16px 0 -30px -30px; }
+  .bf26-act { display: flex; align-items: stretch; gap: 22px; margin-top: 20px; }
+  .bf26-tiers { display: flex; align-items: stretch; gap: 22px; margin: 0; padding: 0; list-style: none; }
+  .bf26-tier { position: relative; min-width: 108px; padding: 7px 14px 8px; text-align: center; border-radius: 10px;
+    background: rgba(60,8,52,.82); border: 2px solid #ff3fb0;
+    box-shadow: 0 0 10px rgba(255,63,176,.65), inset 0 0 10px rgba(255,63,176,.35); }
+  .bf26-tier + .bf26-tier::before { content: ""; position: absolute; left: -24px; top: 50%; width: 22px; height: 2px;
+    background: #ff3fb0; box-shadow: 0 0 6px #ff3fb0; }
+  .bf26-tier b { display: block; font-weight: 700; font-size: 24px; line-height: 1.05; color: #ffc000; }
+  .bf26-tier span { display: block; margin-top: 2px; font-size: 13px; line-height: 1.2; color: #fff; }
+  .bf26-tier-top { background: rgba(120,14,96,.9); box-shadow: 0 0 16px rgba(255,63,176,.9), inset 0 0 14px rgba(255,63,176,.5); }
+  .bf26-go { display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 0 24px;
+    border-radius: 10px; background: #ffc000; color: #111; font-weight: 600; font-size: 16px; letter-spacing: .02em;
+    text-decoration: none; white-space: nowrap; text-align: center; box-shadow: 0 0 14px rgba(255,192,0,.55), 0 0 34px rgba(255,192,0,.25);
+    transition: box-shadow .2s, transform .2s; }
+  .bf26-go svg { flex: none; width: 14px; height: 16px; }
+  .bf26-go:hover { color: #111; text-decoration: none; transform: translateY(1px);
+    box-shadow: 0 0 20px rgba(255,192,0,.8), 0 0 44px rgba(255,192,0,.4); }
+  @media (max-width: 1199.98px) {
+    .bf26-pic { left: auto; right: -99px; }
+    .bf26::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+      background: linear-gradient(90deg, rgba(0,0,0,.9) 0, rgba(0,0,0,.6) 50%, rgba(0,0,0,0) 70%); }
+    .bf26-in { z-index: 1; }
+  }
+  @media (max-width: 991.98px) {
+    .bf26-title { font-size: 46px; }
+    .bf26-pic { right: -165px; }
+    .bf26-act { gap: 16px; }
+  }
+  @media (max-width: 767.98px) {
+    .bf26-pic { position: relative; right: auto; width: auto; height: 220px;
+      background: url("/media/banner/bf2026mainphone.webp") 50% 0 / cover no-repeat;
+      -webkit-mask-image: linear-gradient(180deg, #000 62%, transparent 100%);
+      mask-image: linear-gradient(180deg, #000 62%, transparent 100%); }
+    .bf26::after { display: none; }
+    .bf26-in { height: auto; margin-top: -40px; padding: 0 16px 24px; display: block; }
+    .bf26-col { width: 100%; }
+    .bf26-title { font-size: 32px; }
+    .bf26-sub { margin-top: 6px; font-size: 16px; }
+    .bf26-slogan { width: 384px; max-width: calc(100% + 42px);
+      margin: -11px 0 -21px -21px; }
+    .bf26-act { display: block; margin-top: 16px; }
+    .bf26-tiers { gap: 10px; }
+    .bf26-tier { flex: 1 1 0; min-width: 0; padding: 7px 4px 8px; border-radius: 8px; }
+    .bf26-tier + .bf26-tier::before { left: -11px; width: 10px; }
+    .bf26-tier b { font-size: 22px; }
+    .bf26-tier span { font-size: 12px; }
+    .bf26-go { display: flex; margin-top: 14px; height: 50px; }
+    .bf26-go svg { margin-left: 0; }
+  }
+</style>
+<div class="main-banner bf26">
+  <div class="bf26-pic" role="img" aria-label="Мона Лиза и героини картин с неоновыми пакетами покупок"></div>
+  <div class="bf26-in"><div class="bf26-col">
+      <h2 class="bf26-title">Черная&nbsp;пятница</h2>
+      <p class="bf26-sub">Главная&nbsp;распродажа&nbsp;года</p>
+      <img class="bf26-slogan" src="/media/banner/bf2026mainslogan.webp" width="548" height="112" alt="Время&nbsp;выходить&nbsp;за&nbsp;рамки">
+      <div class="bf26-act">
+        <ul class="bf26-tiers"><li class="bf26-tier"><b>−35%</b><span>1&nbsp;курс</span></li><li class="bf26-tier"><b>−40%</b><span>2&nbsp;курса</span></li><li class="bf26-tier bf26-tier-top"><b>−50%</b><span>3+&nbsp;курса</span></li></ul>
+        <a class="bf26-go" data-scroll-to="#start" href="#belts">Выбрать&nbsp;курсы<svg width="14" height="16" viewBox="0 0 14 16" aria-hidden="true"><path d="M7 1v13M1.5 8.5 7 14l5.5-5.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+    </div></div>
+</div>

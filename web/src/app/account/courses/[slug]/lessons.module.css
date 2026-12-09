@@ -1,0 +1,93 @@
+.page {
+  padding-block: 32px;
+}
+
+.back {
+  margin-bottom: 12px;
+  font-size: 14px;
+}
+
+.page h1 {
+  font-size: 32px;
+}
+
+.meta {
+  margin: 8px 0 28px;
+  color: #666;
+  font-size: 14px;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: 40px;
+  align-items: start;
+}
+
+.layout h2 {
+  margin-bottom: 16px;
+  font-size: 22px;
+}
+
+.waiting {
+  padding: 40px;
+  border-radius: 8px;
+  background: var(--soft);
+  text-align: center;
+}
+
+.lessons {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lessons a,
+.locked {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 14px 16px;
+  border-top: 1px solid #eee;
+}
+
+.lessons a:hover {
+  background: var(--soft);
+}
+
+.lessons a[aria-current="true"] {
+  border-left: 4px solid var(--yellow);
+  background: var(--soft);
+}
+
+.lessons b {
+  font-weight: 600;
+}
+
+.lessons small {
+  color: #666;
+}
+
+.locked {
+  color: #999;
+}
+
+@media (max-width: 860px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.extra {
+  margin-top: 40px;
+}
+
+.extra h2 {
+  margin-bottom: 16px;
+}
+
+.extra form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}

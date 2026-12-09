@@ -1,0 +1,154 @@
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  padding-block: 100px;
+  text-align: center;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 360px;
+  gap: 48px;
+  align-items: start;
+  padding-block: 40px;
+}
+
+.layout h1 {
+  margin-bottom: 24px;
+  font-size: 36px;
+}
+
+.items {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.items li {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr) auto;
+  gap: 18px;
+  padding-block: 20px;
+  border-top: 1px solid #eee;
+}
+
+.cover {
+  width: 96px;
+  height: 96px;
+  border-radius: 5px;
+}
+
+.info a {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.info p {
+  margin-top: 4px;
+  font-size: 14px;
+  color: #666;
+}
+
+.info button {
+  margin-top: 8px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #666;
+  font: inherit;
+  font-size: 14px;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.info p.warning,
+.warning {
+  color: #b3202f;
+  font-size: 14px;
+}
+
+.price {
+  font-size: 18px;
+  font-weight: 600;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.price s {
+  display: block;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 400;
+  text-decoration: line-through var(--yellow) 2px;
+}
+
+.summary {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 24px;
+  border-radius: 10px;
+  box-shadow: var(--shadow);
+}
+
+.summary dl {
+  margin: 0;
+}
+
+.summary dl div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding-block: 4px;
+}
+
+.summary dd {
+  margin: 0;
+  white-space: nowrap;
+}
+
+.summary .total {
+  margin-top: 8px;
+  padding-top: 12px;
+  border-top: 2px solid var(--yellow);
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.login {
+  font-size: 14px;
+  text-align: center;
+}
+
+.login button {
+  padding: 0;
+  border: 0;
+  border-bottom: 2px solid var(--yellow);
+  background: none;
+  font: inherit;
+  cursor: pointer;
+}
+
+@media (max-width: 860px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .items li {
+    grid-template-columns: 72px minmax(0, 1fr);
+  }
+
+  .cover {
+    width: 72px;
+    height: 72px;
+  }
+
+  .price {
+    grid-column: 2;
+    text-align: left;
+  }
+}

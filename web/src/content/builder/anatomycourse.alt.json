@@ -1,0 +1,344 @@
+{
+ "sections": [
+  {
+   "type": "box",
+   "children": [
+    {
+     "type": "box",
+     "children": [
+      {
+       "type": "box",
+       "children": [
+        {
+         "type": "text",
+         "text": "Курс Level One · {course.title}",
+         "style": {
+          "fontSize": 14,
+          "uppercase": true,
+          "color": "#8a8a8a"
+         }
+        },
+        {
+         "type": "text",
+         "text": "Что у вас *внутри?*",
+         "tag": "h1",
+         "style": {
+          "fontSize": 72,
+          "fontWeight": 700,
+          "lineHeight": 1.05,
+          "accent": "#e5484d"
+         },
+         "phone": {
+          "fontSize": 40
+         }
+        },
+        {
+         "type": "text",
+         "text": "{lecturer.name} — {lecturer.bio}",
+         "style": {
+          "fontSize": 16,
+          "lineHeight": 1.5
+         },
+         "phone": {
+          "fontSize": 14
+         }
+        },
+        {
+         "type": "widget",
+         "name": "buy"
+        }
+       ],
+       "style": {
+        "layout": "column",
+        "gap": 24,
+        "align": "start",
+        "justify": "center",
+        "padding": [
+         40,
+         0
+        ]
+       },
+       "phone": {
+        "align": "center",
+        "textAlign": "center"
+       }
+      },
+      {
+       "type": "image",
+       "src": "/landing-media/802c7b41cecbdd5d1c10.png",
+       "style": {
+        "width": 460,
+        "rotate": 8
+       },
+       "phone": {
+        "width": 260
+       }
+      }
+     ],
+     "style": {
+      "layout": "grid",
+      "columns": 2,
+      "gap": 40,
+      "align": "center",
+      "maxWidth": 1000
+     },
+     "phone": {
+      "columns": 1,
+      "gap": 8
+     }
+    }
+   ],
+   "style": {
+    "background": "#fbe1ca",
+    "color": "#111111",
+    "layout": "column",
+    "align": "center",
+    "gap": 40,
+    "padding": [
+     72,
+     24
+    ]
+   },
+   "phone": {
+    "gap": 24,
+    "padding": [
+     40,
+     16
+    ]
+   }
+  },
+  {
+   "type": "box",
+   "children": [
+    {
+     "tablet": {
+      "fontSize": 32,
+      "maxWidth": 560
+     },
+     "type": "text",
+     "text": "Шесть остановок по телу",
+     "tag": "h2",
+     "style": {
+      "maxWidth": 700,
+      "fontSize": 48,
+      "fontWeight": 700,
+      "textAlign": "center"
+     },
+     "phone": {
+      "fontSize": 24,
+      "maxWidth": 300
+     }
+    },
+    {
+     "type": "repeat",
+     "source": "lessons",
+     "item": {
+      "type": "box",
+      "children": [
+       {
+        "type": "text",
+        "text": "{index}",
+        "style": {
+         "fontSize": 64,
+         "fontWeight": 700,
+         "color": "#ffc000",
+         "lineHeight": 1
+        },
+        "phone": {
+         "fontSize": 44
+        }
+       },
+       {
+        "type": "text",
+        "text": "{item.title}",
+        "tag": "h3",
+        "style": {
+         "fontSize": 20,
+         "fontWeight": 500,
+         "lineHeight": 1.3
+        },
+        "phone": {
+         "fontSize": 17
+        }
+       }
+      ],
+      "style": {
+       "background": "#171717",
+       "radius": 24,
+       "padding": 28,
+       "layout": "column",
+       "gap": 40,
+       "justify": "between",
+       "minHeight": 220
+      },
+      "phone": {
+       "minHeight": 0,
+       "gap": 16,
+       "padding": 20
+      }
+     },
+     "style": {
+      "layout": "grid",
+      "columns": 3,
+      "gap": 16,
+      "maxWidth": 1100
+     },
+     "phone": {
+      "columns": 1
+     }
+    }
+   ],
+   "style": {
+    "background": "#000000",
+    "color": "#ffffff",
+    "layout": "column",
+    "align": "center",
+    "gap": 40,
+    "padding": [
+     72,
+     24
+    ]
+   },
+   "phone": {
+    "gap": 24,
+    "padding": [
+     40,
+     16
+    ]
+   }
+  },
+  {
+   "type": "box",
+   "children": [
+    {
+     "tablet": {
+      "fontSize": 32,
+      "maxWidth": 560
+     },
+     "type": "text",
+     "text": "Сколько стоит",
+     "tag": "h2",
+     "style": {
+      "maxWidth": 600,
+      "fontSize": 48,
+      "fontWeight": 700,
+      "textAlign": "center"
+     },
+     "phone": {
+      "fontSize": 24,
+      "maxWidth": 300
+     }
+    },
+    {
+     "type": "repeat",
+     "source": "tariffs",
+     "item": {
+      "type": "box",
+      "children": [
+       {
+        "type": "text",
+        "text": "{item.name}",
+        "tag": "h3",
+        "style": {
+         "fontSize": 20,
+         "fontWeight": 500
+        }
+       },
+       {
+        "type": "text",
+        "text": "{item.access}",
+        "style": {
+         "fontSize": 14,
+         "color": "#8a8a8a"
+        }
+       },
+       {
+        "type": "text",
+        "text": "{item.price} ₽",
+        "style": {
+         "fontSize": 44,
+         "fontWeight": 700
+        },
+        "phone": {
+         "fontSize": 32
+        }
+       },
+       {
+        "type": "text",
+        "text": "{item.features}",
+        "style": {
+         "fontSize": 14,
+         "lineHeight": 2
+        }
+       },
+       {
+        "type": "link",
+        "text": "Выбрать",
+        "href": "#fillform",
+        "style": {
+         "background": "#111111",
+         "color": "#ffffff",
+         "radius": 999,
+         "padding": [
+          14,
+          32
+         ],
+         "textAlign": "center"
+        }
+       }
+      ],
+      "style": {
+       "background": "#ffffff",
+       "border": "2px solid #111111",
+       "radius": 24,
+       "padding": 32,
+       "layout": "column",
+       "gap": 16
+      }
+     },
+     "style": {
+      "layout": "grid",
+      "columns": 2,
+      "gap": 20,
+      "maxWidth": 800
+     },
+     "phone": {
+      "columns": 1
+     }
+    }
+   ],
+   "style": {
+    "background": "#fff6dd",
+    "color": "#111111",
+    "layout": "column",
+    "align": "center",
+    "gap": 40,
+    "padding": [
+     72,
+     24
+    ]
+   },
+   "phone": {
+    "gap": 24,
+    "padding": [
+     40,
+     16
+    ]
+   }
+  },
+  {
+   "type": "box",
+   "children": [
+    {
+     "type": "widget",
+     "name": "enroll"
+    }
+   ],
+   "anchor": "fillform"
+  },
+  {
+   "type": "widget",
+   "name": "faq"
+  }
+ ]
+}

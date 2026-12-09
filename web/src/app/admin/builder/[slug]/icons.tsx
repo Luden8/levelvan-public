@@ -1,0 +1,86 @@
+// Значки редактора. Названия живут во всплывающих подсказках и для чтения с экрана.
+
+const paths = {
+  textLeft: "M4 6h16M4 12h10M4 18h13",
+  textCenter: "M4 6h16M7 12h10M5 18h14",
+  textRight: "M4 6h16M10 12h10M7 18h13",
+  left: "M4 3v18M8 6h12v4H8zM8 14h7v4H8z",
+  center: "M12 3v3M12 10v4M12 18v3M5 6h14v4H5zM7 14h10v4H7z",
+  right: "M20 3v18M4 6h12v4H4zM9 14h7v4H9z",
+  stretch: "M3 3v18M21 3v18M7 9h10v6H7z",
+  between: "M3 3v18M21 3v18M7 7h3v10H7zM14 7h3v10h-3z",
+  top: "M3 4h18M6 8h4v12H6zM14 8h4v7h-4z",
+  middle: "M3 12h3M10 12h4M18 12h3M6 5h4v14H6zM14 7h4v10h-4z",
+  bottom: "M3 20h18M6 4h4v12H6zM14 9h4v7h-4z",
+  vstretch: "M3 3h18M3 21h18M9 7h6v10H9z",
+  vbetween: "M3 3h18M3 21h18M7 7h10v3H7zM7 14h10v3H7z",
+  column: "M5 4h14v6H5zM5 14h14v6H5z",
+  row: "M4 5h6v14H4zM14 5h6v14h-6z",
+  grid: "M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z",
+  cornerNone: "M5 19V5h14",
+  cornerSoft: "M5 19V9a4 4 0 0 1 4-4h10",
+  cornerRound: "M5 19v-6a8 8 0 0 1 8-8h6",
+  cornerOval: "M5 19A14 14 0 0 1 19 5",
+  narrow: "M3 4v16M21 4v16M9 8h6v8H9z",
+  normal: "M3 4v16M21 4v16M7 8h10v8H7z",
+  full: "M3 8h18v8H3z",
+  up: "M12 19V5M6 11l6-6 6 6",
+  down: "M12 5v14M6 13l6 6 6-6",
+  backward: "M12 4v11M7 10l5 5 5-5M5 20h14",
+  forward: "M12 20V9M7 14l5-5 5 5M5 4h14",
+  fromLeft: "M4 12h15M13 6l6 6-6 6",
+  fromRight: "M20 12H5M11 6l-6 6 6 6",
+  fade: "M12 4a8 8 0 1 0 0 16zM16 6.5h.01M19 10h.01M19 14h.01M16 17.5h.01",
+  reset: "M4 12a8 8 0 1 0 2.5-5.8M4 4v5h5",
+  rotateLeft: "M4 12a8 8 0 1 0 2.5-5.8M4 4v5h5",
+  rotateRight: "M20 12a8 8 0 1 1-2.5-5.8M20 4v5h-5",
+  shrink: "M4 9h5V4M20 9h-5V4M4 15h5v5M20 15h-5v5",
+  enlarge: "M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5",
+  pencil: "M4 20l1-5L16 4l4 4L9 19zM14 6l4 4",
+  picture: "M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4M8.5 9h.01",
+  plus: "M12 5v14M5 12h14",
+  copy: "M9 9h11v11H9zM5 15H4V4h11v1",
+  trash: "M4 7h16M10 7V4h4v3M6 7l1 13h10l1-13",
+  eye: "M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z",
+  eyeOff: "M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7zM4 4l16 16",
+  chevron: "M9 6l6 6-6 6",
+  chevronDown: "M6 9l6 6 6-6",
+  section: "M3 5h18v14H3zM3 10h18",
+  frame: "M5 5h14v14H5z",
+  type: "M5 7V5h14v2M12 5v14M9 19h6",
+  drawing: "M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16z",
+  pointer: "M5 3l14 8-6 1.5L10 19z",
+  panel: "M4 5h16v14H4zM10 5v14",
+  play: "M7 5l12 7-12 7z",
+  heading: "M5 5v14M13 5v14M5 12h8M18 11l2-1v9",
+  button: "M4 8h16a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1zM8 12h8",
+  board: "M4 4h16v16H4zM8 8h5v4H8zM11 13h5v3h-5z",
+  scene: "M4 6h16v12H4zM10 9l5 3-5 3z",
+  rise: "M12 19V5M6 11l6-6 6 6",
+  scroll: "M12 3a5 5 0 0 0-5 5v8a5 5 0 0 0 10 0V8a5 5 0 0 0-5-5zM12 7v4",
+  hover: "M9 9l11 4-5 2-2 5zM4 4l2 2M10 3v3M3 10h3",
+  spark: "M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z",
+  monitor: "M3 4h18v12H3zM9 20h6M12 16v4",
+  tablet: "M6 3h12v18H6zM11 18h2",
+  phone: "M8 3h8v18H8zM11 18h2",
+};
+
+export type IconName = keyof typeof paths;
+
+/** Значки того, что добавляют: в меню, в панели под страницей. */
+export const kindIcons: Partial<Record<string, IconName>> = {
+  section: "section",
+  board: "board",
+  scene: "scene",
+  box: "frame",
+  heading: "heading",
+  text: "type",
+  button: "button",
+  image: "picture",
+};
+
+export const Icon = ({ name }: { name: IconName }) => (
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden style={{ display: "block" }}>
+    <path d={paths[name]} />
+  </svg>
+);

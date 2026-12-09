@@ -1,0 +1,119 @@
+.box {
+  width: min(954px, 100% - 32px);
+  margin: 48px auto;
+}
+
+.label {
+  font: 500 12px/18px var(--font-head);
+  text-transform: uppercase;
+}
+
+.about {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  min-height: 486px;
+  padding: 25px;
+  border-radius: 6px;
+  background: #141414 url("/media/blocks/what-is-l1-bg.webp") center / cover;
+  color: #fff;
+}
+
+.motto {
+  background: url("/media/blocks/logo-shadow.webp") right 90px / 275px no-repeat;
+}
+
+.motto h2 {
+  max-width: 9em;
+  margin-top: 32px;
+  font-size: 72px;
+  line-height: 1;
+}
+
+.with {
+  max-width: 300px;
+  margin-top: 32px;
+  font: 500 24px/31px var(--font-head);
+}
+
+.about ul {
+  margin: 0;
+  padding: 0 0 0 32px;
+  list-style: none;
+}
+
+.about li {
+  display: flex;
+  gap: 20px;
+  margin-bottom: 32px;
+}
+
+.about li p {
+  margin-bottom: 4px;
+}
+
+.about strong {
+  color: var(--yellow);
+  font: 700 36px/1 var(--font-head);
+}
+
+.subscribe {
+  display: flex;
+  justify-content: space-between;
+  min-height: 287px;
+  background: var(--yellow);
+  border-radius: 6px;
+}
+
+.text {
+  padding: 20px;
+}
+
+.text h2 {
+  margin-bottom: 8px;
+  font-size: 36px;
+  line-height: 1;
+}
+
+.text > p:not(.label) {
+  max-width: 440px;
+  margin-bottom: 16px;
+}
+
+.subscribe button {
+  border: 1px solid #000;
+  text-transform: uppercase;
+}
+
+.subscribe img {
+  flex: none;
+  margin-top: -20px;
+}
+
+@media (max-width: 959px) {
+  .about {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+  }
+
+  .motto h2 {
+    font-size: 40px;
+  }
+
+  .about ul {
+    padding-left: 0;
+  }
+
+  .about strong {
+    font-size: 26px;
+  }
+
+  .subscribe {
+    flex-direction: column-reverse;
+    align-items: center;
+  }
+
+  .subscribe img {
+    width: 70%;
+    height: auto;
+  }
+}

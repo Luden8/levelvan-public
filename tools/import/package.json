@@ -1,0 +1,16 @@
+{
+  "name": "levelvan-import",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "import": "node import.mjs",
+    "images": "node images.mjs && node lesson-images.mjs"
+  },
+  "dependencies": {
+    "playwright-core": "^1",
+    "postcss": "^8.5.34",
+    "postcss-prefix-selector": "^2.2.1",
+    "purgecss": "^8.0.0",
+    "sharp": "^0.34"
+  }
+}

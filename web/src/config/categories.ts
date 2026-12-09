@@ -1,0 +1,22 @@
+/** Цвет темы при наведении, как в оригинале. */
+export const categoryColors: Record<string, string> = {
+  history: "#b56300",
+  regions: "#bf564e",
+  "how-world-works": "#10b758",
+  thinking: "#ffa200",
+  "soft-skills": "#8a87e3",
+  music: "#d24747",
+  art: "#2d9cdb",
+  photo: "#ff2f92",
+  arch: "#f0a120",
+  kino: "#0045ad",
+  wine: "#850e4e",
+  philosophy: "#9c5b2c",
+  religion: "#1b4576",
+  literature: "#729d48",
+  psychology: "#38a8af",
+  health: "#3dab7e",
+  fashion: "#6f05f6",
+  design: "#848b9a",
+  cooking: "#307e1b",
+};

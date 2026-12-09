@@ -1,0 +1,35 @@
+.row,
+.large {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.amount {
+  font-weight: 600;
+  font-size: 18px;
+}
+
+.percent {
+  color: var(--yellow);
+  font-weight: 600;
+  font-size: 15px;
+}
+
+.base {
+  margin-left: auto;
+  color: var(--muted);
+  font-size: 16px;
+  text-decoration: line-through var(--yellow) 3px;
+}
+
+.large .amount {
+  font-size: 40px;
+  line-height: 1.1;
+}
+
+.large .base {
+  order: -1;
+  margin-left: 0;
+}

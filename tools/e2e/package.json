@@ -1,0 +1,11 @@
+{
+  "name": "levelvan-e2e",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node storefront.mjs && node purchase.mjs && node course.mjs && node sections.mjs && node admin.mjs && node lessons.mjs && node member.mjs",
+    "coverage": "node coverage.mjs",
+    "sweep": "node all-pages.mjs && node all-courses.mjs && node all-lessons.mjs"
+  },
+  "dependencies": { "playwright-core": "^1" }
+}

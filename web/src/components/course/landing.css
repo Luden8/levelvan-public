@@ -1,0 +1,72 @@
+/* Обёртки не должны влиять на раскладку блоков Tilda. */
+.lv-chunk {
+  display: contents;
+}
+
+/* Оригинал стоит на Bootstrap, где ширина включает отступы. */
+#allrecords {
+  overflow-x: clip;
+}
+
+/* кнопка записи с сердечком: их приложение вставляло её в пустую кнопку Tilda */
+#allrecords .lv-fill {
+  position: relative;
+  container-type: inline-size;
+  display: flex;
+  gap: 8px;
+  width: 100%;
+  height: 100%;
+  font-family: Graphik, sans-serif;
+}
+
+#allrecords .lv-fill a {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  background: #ffc000;
+  color: #111;
+  font-size: 16px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+#allrecords .lv-fill button {
+  aspect-ratio: 1;
+  height: 100%;
+  padding: 0;
+  border: 2px solid #ffc000;
+  border-radius: 4px;
+  background: none;
+  color: #fff;
+  font-size: 24px;
+  -webkit-text-stroke: 1.5px #ffc000;
+  cursor: pointer;
+}
+
+#allrecords .lv-fill button[aria-pressed="true"] {
+  color: #ffc000;
+}
+
+#allrecords a.lv-gift::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("/brand/gift.svg") center / 22px no-repeat;
+}
+
+/* Эти блоки Tilda показывала скриптом анимации появления и запуском слайдера. */
+#allrecords .r_hidden,
+#allrecords .r_anim {
+  opacity: 1;
+}
+
+#allrecords .t-slds,
+#allrecords .t-slds__main,
+#allrecords .t-slds__arrow_container,
+#allrecords .t-slds__arrow_wrapper {
+  visibility: visible;
+}

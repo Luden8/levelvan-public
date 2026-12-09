@@ -1,0 +1,24 @@
+.wrap {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  font-family: var(--font-main);
+}
+
+.wrap button {
+  display: block;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #fff;
+  filter: drop-shadow(0 0 2px rgb(0 0 0 / 0.35));
+  cursor: pointer;
+}
+
+.wrap button:hover {
+  color: var(--yellow);
+}
+
+.wrap button[aria-pressed="true"] {
+  color: var(--yellow);
+}

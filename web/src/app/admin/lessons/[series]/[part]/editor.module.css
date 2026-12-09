@@ -1,0 +1,153 @@
+.bar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 24px;
+  padding-block: 10px;
+  border-bottom: 1px solid #eee;
+  background: var(--paper);
+}
+
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.tabs a {
+  margin-left: 8px;
+  font-size: 14px;
+  text-decoration: underline;
+}
+
+.tabs button,
+.tools button,
+.tools select,
+.ask button,
+.moves button,
+.option > button {
+  min-width: 34px;
+  min-height: 34px;
+  padding: 4px 10px;
+  border: 1px solid #d0d0d0;
+  border-radius: 4px;
+  background: var(--paper);
+  font: 14px var(--font-main);
+  cursor: pointer;
+}
+
+.tabs button[aria-pressed="true"],
+.tools button[aria-pressed="true"] {
+  border-color: var(--yellow);
+  background: var(--yellow);
+}
+
+.form {
+  max-width: 860px;
+}
+
+.form[hidden] {
+  display: none;
+}
+
+.label {
+  margin-bottom: 6px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+}
+
+.block {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 12px;
+  border-top: 1px solid #eee;
+}
+
+.head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+}
+
+.moves {
+  display: flex;
+  justify-content: flex-end;
+  gap: 4px;
+}
+
+.line,
+.option {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.line > input,
+.line > textarea,
+.option > input,
+.option > textarea {
+  flex: 1 1 200px;
+  width: auto !important;
+}
+
+.thumb {
+  width: 64px;
+  height: 44px;
+  border-radius: 4px;
+  object-fit: cover;
+}
+
+.rich {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.tools,
+.ask {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+}
+
+.form .tools select {
+  width: auto;
+}
+
+.form .ask input:not([type="checkbox"]) {
+  flex: 1 1 240px;
+  width: auto;
+}
+
+/* Текст выглядит как на странице урока, но в рамке поля. */
+.box {
+  min-height: 52px;
+  padding: 10px 14px;
+  border: 1px solid #d0d0d0;
+  border-radius: 6px;
+  margin: 0 !important;
+}
+
+.box > :global(*:first-child) {
+  margin-top: 0;
+}
+
+.box > :global(*:last-child) {
+  margin-bottom: 0;
+}

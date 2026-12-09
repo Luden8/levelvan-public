@@ -1,0 +1,12 @@
+.notice {
+  position: fixed;
+  bottom: 80px;
+  left: 50%;
+  z-index: 20;
+  padding: 12px 20px;
+  border-radius: 6px;
+  background: #111;
+  color: #fff;
+  font: 14px var(--font-main);
+  translate: -50% 0;
+}

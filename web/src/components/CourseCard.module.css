@@ -1,0 +1,97 @@
+/* Размеры сняты с оригинала. */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, 280px);
+  justify-content: space-between;
+  gap: 71px 20px;
+}
+
+.card {
+  position: relative;
+  width: 280px;
+  padding: 10px;
+  border-radius: 10px;
+  background: var(--paper);
+  font-family: var(--font-head);
+  box-shadow: var(--shadow);
+}
+
+.link {
+  display: block;
+  color: var(--text);
+}
+
+.image {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  width: 260px;
+  height: 260px;
+  overflow: hidden;
+  border-radius: 5px;
+}
+
+.art {
+  position: absolute !important;
+  inset: 0;
+}
+
+.title {
+  position: relative;
+  width: 100%;
+  padding: 5px;
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 1.1;
+  text-wrap: wrap;
+}
+
+.meta {
+  margin: 16px 0 8px;
+  padding-inline: 4px;
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.price {
+  display: flex;
+  justify-content: space-between;
+  padding-inline: 4px;
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 31px;
+  white-space: nowrap;
+}
+
+.price em {
+  margin-left: 8px;
+  color: var(--yellow-soft);
+  font-style: normal;
+}
+
+.price s {
+  color: #dadada;
+  text-decoration: line-through var(--yellow-soft) 3px;
+}
+
+@media (max-width: 640px) {
+  .grid {
+    justify-content: center;
+    gap: 79px;
+  }
+}
+
+/* кнопки видны при наведении и при переходе с клавиатуры */
+.card:hover > [data-card-buttons],
+.card:focus-within > [data-card-buttons] {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.card:hover {
+  z-index: 1;
+  border-radius: 10px 10px 0 0;
+}

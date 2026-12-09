@@ -1,0 +1,11 @@
+.stars {
+  color: var(--yellow);
+  font-size: 22px;
+  letter-spacing: 1px;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.stars span {
+  color: #e2e2e2;
+}

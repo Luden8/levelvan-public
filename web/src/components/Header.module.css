@@ -1,0 +1,293 @@
+/* Размеры сняты с оригинала. Шапка уезжает вместе со страницей, как там. */
+.header {
+  position: relative;
+  z-index: 10;
+  background: var(--paper);
+  font-family: var(--font-head);
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 1280px;
+  height: 64px;
+  margin-inline: auto;
+  padding: 0 16px;
+}
+
+.logo {
+  position: relative;
+  width: 120px;
+  height: 64px;
+  margin-left: 31px;
+}
+
+.logo img {
+  position: absolute;
+  top: 0;
+  left: -30px;
+}
+
+.menu {
+  display: flex;
+  gap: 40px;
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+}
+
+.menuLink {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 40px;
+  padding-left: 12px;
+  color: #000;
+  white-space: nowrap;
+}
+
+.menuLink:hover {
+  text-decoration: underline 2px var(--yellow);
+  text-underline-offset: 6px;
+}
+
+.dropdown {
+  position: relative;
+}
+
+.dropdown .menuLink {
+  gap: 6px;
+}
+
+.dropdown ul {
+  position: absolute;
+  top: 44px;
+  left: -34px;
+  display: none;
+  width: 178px;
+  margin: 0;
+  padding: 12px 0;
+  border-radius: 4px;
+  background: var(--paper);
+  box-shadow: 0 4px 16px rgb(0 0 0 / 0.15);
+  list-style: none;
+}
+
+.dropdown:hover ul,
+.dropdown:focus-within ul {
+  display: block;
+}
+
+.dropdown li a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 48px;
+  padding: 0 16px;
+  font-size: 12px;
+}
+
+.dropdown li a:hover {
+  background: var(--soft);
+}
+
+.tools {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-width: 186px;
+  justify-content: flex-end;
+}
+
+.icon {
+  position: relative;
+  display: flex;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #000;
+  cursor: pointer;
+}
+
+.badge {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  min-width: 16px;
+  border-radius: 8px;
+  background: var(--yellow-soft);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 16px;
+  text-align: center;
+}
+
+.signin {
+  max-width: 140px;
+  border: 0;
+  font-family: var(--font-head);
+  cursor: pointer;
+  padding: 10px 20px;
+  overflow: hidden;
+  border-radius: 4px;
+  background: var(--yellow-soft);
+  color: #000;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  text-overflow: ellipsis;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.tools .signin {
+  margin-left: 16px;
+}
+
+.signin:hover {
+  background: #ffca28;
+}
+
+.burger {
+  display: none;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: #000;
+  cursor: pointer;
+}
+
+.burger[aria-expanded="true"] {
+  box-shadow: inset 0 0 0 2px #000;
+}
+
+.mobile {
+  padding: 0 16px 16px;
+}
+
+.mobileTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 0 16px;
+  border-bottom: 1px solid #e2e2e2;
+}
+
+.mobileSearch {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-block: 16px;
+  padding: 0 12px;
+  border: 1px solid #d0d0d0;
+  border-radius: 4px;
+  background: var(--soft);
+  color: #888;
+}
+
+.mobileSearch input {
+  flex: 1;
+  min-width: 0;
+  height: 40px;
+  border: 0;
+  background: none;
+  font: 500 12px var(--font-head);
+  text-transform: uppercase;
+}
+
+.mobile nav a {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 40px;
+  font-size: 16px;
+  font-weight: 500;
+  text-transform: uppercase;
+}
+
+.contacts {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 20px;
+  border-top: 1px solid #e2e2e2;
+  font-size: 12px;
+  text-transform: uppercase;
+}
+
+/* Темы, не поместившиеся в строку, обрезаются: так устроен оригинал. */
+.categories {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  height: 40px;
+  overflow: clip;
+  background: var(--soft);
+  box-shadow: inset 0 2px 4px rgb(0 0 0 / 0.05);
+}
+
+.categories a {
+  padding: 12px 16px;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.categories a:hover,
+.categories a[aria-current="page"] {
+  background: #ededed;
+  color: var(--hover, var(--text));
+}
+
+.categories a[aria-current="page"]:not(:hover) {
+  color: var(--text);
+}
+
+@media (min-width: 1024px) {
+  .mobile {
+    display: none;
+  }
+}
+
+@media (max-width: 1279px) {
+  .menu {
+    gap: 0;
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 1023px) {
+  .bar {
+    height: 80px;
+  }
+
+  .menu,
+  .tools {
+    display: none;
+  }
+
+  .burger {
+    display: grid;
+  }
+}
+
+@media (max-width: 767px) {
+  .categories {
+    justify-content: space-around;
+    height: 64px;
+  }
+
+  .categories a {
+    padding: 8px 4px;
+    font-weight: 400;
+  }
+}

@@ -1,0 +1,92 @@
+.reviews {
+  max-width: 970px;
+  margin: 0 auto;
+  padding: 56px 16px;
+  color: #333;
+  font: 16px/1.5 var(--font-main);
+  text-align: center;
+}
+
+.reviews h2 {
+  margin-bottom: 28px;
+  font-size: 36px;
+}
+
+.sort {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin-bottom: 24px;
+  font: 500 12px var(--font-head);
+  text-transform: uppercase;
+}
+
+.sort button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #bbb;
+  font: inherit;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.sort button[aria-pressed="true"] {
+  color: #1998d5;
+}
+
+.reviews ul {
+  max-width: 660px;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+  text-align: left;
+}
+
+.reviews li {
+  display: grid;
+  grid-template-columns: 160px minmax(0, 1fr);
+  gap: 8px 16px;
+  padding-block: 28px;
+  font-size: 14px;
+}
+
+.lecture {
+  grid-column: 2;
+  color: #999;
+  font-size: 12px;
+}
+
+.reviews li div {
+  grid-column: 1;
+  font-size: 12px;
+}
+
+.text {
+  grid-column: 2;
+  white-space: pre-line;
+}
+
+.more {
+  margin-top: 24px;
+  padding: 14px 24px;
+  border: 0;
+  border-radius: 4px;
+  background: var(--yellow);
+  font: 500 14px var(--font-head);
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+@media (max-width: 640px) {
+  .reviews li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .lecture,
+  .reviews li div,
+  .text {
+    grid-column: 1;
+  }
+}

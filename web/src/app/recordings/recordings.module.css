@@ -1,0 +1,101 @@
+.hero {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 40px;
+  padding: 96px 16px;
+  background: #2d9cdb;
+  color: #fff;
+  font-family: var(--font-head);
+}
+
+.hero > div {
+  max-width: 340px;
+}
+
+.hero h1 {
+  margin-bottom: 24px;
+  font-size: 48px;
+  line-height: 1;
+}
+
+.hero ul {
+  margin: 0 0 20px;
+  padding: 0;
+  list-style: none;
+  font-size: 24px;
+  font-weight: 500;
+}
+
+.hero li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-bottom: 14px;
+  line-height: 1.25;
+}
+
+.hero a {
+  display: inline-block;
+  padding: 12px 20px;
+  border-radius: 4px;
+  background: var(--yellow);
+  color: #000;
+  font-size: 14px;
+  font-weight: 500;
+  text-transform: uppercase;
+}
+
+.picture {
+  width: min(580px, 100%);
+}
+
+.list {
+  padding-bottom: 64px;
+  background: var(--soft);
+}
+
+.topics {
+  padding-top: 64px;
+  text-align: center;
+}
+
+.topics h2 {
+  margin-bottom: 24px;
+  font-size: 36px;
+}
+
+.topics nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  font: 500 14px var(--font-head);
+  text-transform: uppercase;
+}
+
+.topics nav a {
+  padding: 4px 8px;
+  border-radius: 4px;
+  background: #fff;
+}
+
+.topics nav a[aria-current="true"] {
+  background: var(--yellow);
+}
+
+.topic {
+  padding-top: 48px;
+  font-size: 48px;
+}
+
+@media (max-width: 860px) {
+  .hero {
+    flex-direction: column-reverse;
+    padding-block: 40px;
+  }
+
+  .hero h1 {
+    font-size: 34px;
+  }
+}

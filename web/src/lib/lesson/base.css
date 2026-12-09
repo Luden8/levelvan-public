@@ -1,0 +1,20 @@
+/* Базовые правила действующего сайта, на которые молча опирается article.css (у нас
+   общие стили другие). Специфичность как у них: любое правило .mx-* сильнее. */
+:where(.mx) p {
+  line-height: 1.5;
+}
+:where(.mx) p:last-child {
+  margin-bottom: 0;
+}
+:where(.mx) h1,
+:where(.mx) h2,
+:where(.mx) h3 {
+  font-weight: 500;
+  line-height: inherit;
+  text-wrap: wrap;
+}
+:where(.mx) button {
+  margin: 0;
+  padding: 0;
+  text-align: left;
+}

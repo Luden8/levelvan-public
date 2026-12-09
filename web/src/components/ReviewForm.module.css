@@ -1,0 +1,41 @@
+.form {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  max-width: 640px;
+  margin-top: 28px;
+}
+
+.stars {
+  display: flex;
+}
+
+.stars button {
+  min-width: 40px;
+  min-height: 40px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #d8d8d8;
+  font-size: 32px;
+  cursor: pointer;
+}
+
+.stars button[data-on] {
+  color: var(--yellow);
+}
+
+.form textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #d0d0d0;
+  border-radius: 4px;
+  font: 400 15px var(--font-main);
+}
+
+.form label {
+  display: flex;
+  gap: 10px;
+  font-size: 14px;
+}

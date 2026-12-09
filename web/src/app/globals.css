@@ -1,0 +1,183 @@
+@font-face {
+  font-family: "Graphik";
+  font-weight: 300;
+  font-display: swap;
+  src: url("/fonts/graphik-300.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Graphik";
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/graphik-400.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Graphik";
+  font-weight: 500;
+  font-display: swap;
+  src: url("/fonts/graphik-500.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Graphik";
+  font-weight: 700;
+  font-display: swap;
+  src: url("/fonts/graphik-700.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "IBM Plex Sans";
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/plex-400.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "IBM Plex Sans";
+  font-weight: 500;
+  font-display: swap;
+  src: url("/fonts/plex-500.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "IBM Plex Sans";
+  font-weight: 600;
+  font-display: swap;
+  src: url("/fonts/plex-600.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "IBM Plex Sans";
+  font-weight: 700;
+  font-display: swap;
+  src: url("/fonts/plex-700.woff2") format("woff2");
+}
+
+:root {
+  --font-head: "Graphik", system-ui, sans-serif;
+  --font-main: "IBM Plex Sans", system-ui, sans-serif;
+  --text: #333;
+  --ink: #111;
+  --muted: #8a8a8a;
+  --paper: #fff;
+  --soft: #f7f7f7;
+  --dark: #202020;
+  --yellow: #ffc000;
+  --yellow-soft: #ffd54f;
+  --shadow: 0 0 6px -1px rgb(0 0 0 / 0.1), 0 0 4px -1px rgb(0 0 0 / 0.06);
+}
+
+@layer lvbase {
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--text);
+  font-family: var(--font-main);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-family: var(--font-head);
+  font-weight: 700;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+p {
+  margin: 0;
+}
+
+:focus-visible {
+  outline: 3px solid var(--yellow);
+  outline-offset: 2px;
+}
+
+.container {
+  width: min(1248px, 100% - 32px);
+  margin-inline: auto;
+}
+
+.section {
+  padding-block: 40px;
+}
+
+.section-title {
+  font-size: 36px;
+  margin-bottom: 32px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 10px 28px;
+  border: 0;
+  border-radius: 4px;
+  background: var(--yellow);
+  color: var(--ink);
+  font: 500 15px/1.2 var(--font-head);
+  cursor: pointer;
+}
+
+.btn:hover {
+  background: var(--yellow-soft);
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, 280px);
+  justify-content: space-between;
+  gap: 32px 20px;
+}
+
+@media (max-width: 640px) {
+  .card-grid {
+    justify-content: center;
+  }
+
+  .section-title {
+    font-size: 30px;
+    text-align: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* первая подборка под баннером отстоит чуть меньше остальных */
+.after-banner:first-child > section {
+  padding-top: 56px;
+}
+}

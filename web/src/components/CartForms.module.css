@@ -1,0 +1,71 @@
+.add {
+  display: flex;
+  flex-direction: column;
+}
+
+.add p {
+  min-height: 20px;
+  margin-top: 8px;
+  font-size: 13px;
+}
+
+.add a {
+  text-decoration: underline;
+}
+
+.promo div {
+  display: flex;
+  gap: 8px;
+}
+
+.promo input {
+  flex: 1;
+  min-width: 0;
+  min-height: 42px;
+  padding: 0 12px;
+  border: 1px solid #d0d0d0;
+  border-radius: 4px;
+  font: inherit;
+  text-transform: uppercase;
+}
+
+.promo input::placeholder {
+  text-transform: none;
+}
+
+.promo button {
+  padding: 0 16px;
+  border: 0;
+  border-radius: 4px;
+  background: var(--ink);
+  color: #fff;
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.promo p {
+  min-height: 20px;
+  margin-top: 4px;
+  color: #b3202f;
+  font-size: 13px;
+}
+
+.applied {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  border: 1px dashed var(--yellow);
+  border-radius: 4px;
+  font-size: 14px;
+}
+
+.applied button {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
