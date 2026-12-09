@@ -1,323 +1,346 @@
 # levelvan
 
-Сайт Level One: витрина, регистрация, корзина, оплата-заглушка и кабинет.
-Фронт на Next.js, бэкенд на Go и Postgres.
+Level One website: storefront, sign-up, cart, a payment stub and a personal account.
+Next.js front end, Go back end, Postgres.
 
-> **Публичная копия.** Здесь нет перенесённого с действующего сайта контента: текстов лекций
-> (`api/internal/seed/lessons.jsonl.gz` пустой), лендингов (`web/src/content/landings`) и
-> контентных страниц (`web/src/content/pages`) и портретов лекторов; у отзывов убраны имена авторов. Без них сайт
-> собирается и работает, но курсы без своих лендингов, а страниц и уроков нет. Скрипты
-> `tools/import` переносят их с действующего сайта, если у вас есть к нему доступ.
+> **Public copy.** Content carried over from the live site is not included: lecture texts
+> (`api/internal/seed/lessons.jsonl.gz` is empty), course landing pages
+> (`web/src/content/landings`), content pages (`web/src/content/pages`) and lecturer
+> portraits. Review authors' names have been replaced with a generic label. Without them the
+> site builds and runs, but courses have no landing pages and there are no content pages or
+> lessons. The scripts in `tools/import` carry them over from the live site if you have
+> access to it. Where this README mentions that content, it describes the full project.
 
-## Запуск
+## Running
 
-Нужны Go 1.27, Node 24 и Docker.
+Requires Go 1.27, Node 24 and Docker.
 
 ```bash
-make api   # поднимает Postgres и API на http://127.0.0.1:8090
-make web   # в другом терминале: http://localhost:3100
+make api   # starts Postgres and the API on http://127.0.0.1:8090
+make web   # in another terminal: http://localhost:3100
 ```
 
-Адрес API для фронта задаётся переменной `API_URL`, адрес самого API: `API_ADDR`.
+The front end reads the API address from `API_URL`; the API itself listens on `API_ADDR`.
 
-Пробные промокоды: `WELCOME` (500 ₽ на первый заказ), `MINUS10` (10%). С акцией они не
-складываются: действует то, что выгоднее.
+Trial promo codes: `WELCOME` (500 ₽ off the first order) and `MINUS10` (10%). They do not
+stack with a sale: whichever is better applies.
 
-## За входом и на сервере
+## Behind the login and on the server
 
-Скидки и лояльность, приглашение друга, избранное, рекомендации, отзывы, повышение
-тарифа, письма, восстановление пароля, возвраты. Что из этого взято с действующего
-сайта, а что придумано, — [docs/server-logic.md](docs/server-logic.md).
+Discounts and loyalty, invite a friend, favorites, recommendations, reviews, plan upgrades,
+emails, password reset, refunds. What was taken from the live site and what was invented is
+in [docs/server-logic.md](docs/server-logic.md) (in Russian).
 
-Переменные API:
+API environment variables:
 
-| Переменная | Зачем |
+| Variable | Purpose |
 |---|---|
-| `SITE_URL` | адрес сайта для ссылок в письмах (по умолчанию `http://localhost:3100`) |
-| `SMTP_ADDR`, `SMTP_FROM`, `SMTP_USER`, `SMTP_PASSWORD` | почтовый сервер; без `SMTP_ADDR` письма только копятся и видны в админке |
-| `PAYMENT_WEBHOOK_SECRET` | секрет подписи уведомлений об оплате |
-| `PAYMENT_STUB` | имитация оплаты: `on` или `off` |
+| `SITE_URL` | site address for links in emails (default `http://localhost:3100`) |
+| `SMTP_ADDR`, `SMTP_FROM`, `SMTP_USER`, `SMTP_PASSWORD` | mail server; without `SMTP_ADDR` emails only pile up and are visible in the admin |
+| `PAYMENT_WEBHOOK_SECRET` | signing secret for payment notifications |
+| `PAYMENT_STUB` | payment simulation: `on` or `off` |
 
-## Админка
+## Admin
 
-http://localhost:3100/admin: названия, даты старта, тарифы и цены, акция, подборки на
-страницах. Права получает уже зарегистрированный на сайте пользователь:
-
-```bash
-make admin EMAIL=you@example.com          # выдать
-make admin-revoke EMAIL=you@example.com   # забрать
-```
-
-Почта при регистрации не подтверждается, поэтому права выдаются только командой с
-доступом к базе. Ссылка «Управление сайтом» появляется в личном кабинете.
-
-Из админки не меняется: занятия в расписании, лекторы, программа курса, набор тарифов,
-тексты лендингов (у 17 из них дата старта написана прямо в вёрстке) и баннер на главной.
-Правки живут в базе: `make db-reset` вернёт каталог из `catalog.json`.
-
-## Уроки
-
-2490 уроков `/pcontent` лежат в базе блоками (разделы, термины, тест, картинки, курс по
-теме). Разметку из них собирает `web/src/lib/lesson/render.ts` — один код для страницы,
-предпросмотра в админке и сверки с оригиналом. `article.css` взят с действующего сайта,
-`runtime.js` — их `article.js` почти без изменений, `base.css` — базовые правила их
-сайта, на которые стили статьи молча опираются.
-
-Редактор: http://localhost:3100/admin/lessons. HTML внутри блоков API чистит по белому
-списку (`api/internal/article/sanitize.go`).
-
-Обновить с действующего сайта:
+http://localhost:3100/admin: titles, start dates, plans and prices, the sale, and the
+collections on pages. A user who has already registered on the site is given the rights:
 
 ```bash
-node tools/import/lessons-fetch.mjs   # скачать страницы в reference/lessons (только GET)
-node tools/import/lessons.mjs         # разобрать, сверить с оригиналом, записать файл
-make lessons                          # обновить базу; правленное у нас не трогается
+make admin EMAIL=you@example.com          # grant
+make admin-revoke EMAIL=you@example.com   # revoke
 ```
 
-**Картинки и ролики** уроков лежат в `web/public/upload` по тем же путям, что на
-действующем сайте. Скачать или дополнить (затем пересобрать и перезапустить веб):
+Email is not confirmed at sign-up, so rights are granted only by a command that has
+database access. A "Site management" link appears in the personal account.
+
+Not editable from the admin: sessions in the schedule, lecturers, course programs, the set
+of plans, landing page texts (in 17 of them the start date is written into the markup) and
+the banner on the home page. Edits live in the database: `make db-reset` restores the
+catalog from `catalog.json`.
+
+## Lessons
+
+2490 `/pcontent` lessons are stored in the database as blocks (sections, terms, a quiz,
+images, a course on the topic). `web/src/lib/lesson/render.ts` builds the markup from them:
+one piece of code for the page, the admin preview and the comparison with the original.
+`article.css` comes from the live site, `runtime.js` is their `article.js` almost
+unchanged, and `base.css` holds the basic rules of their site that the article styles
+silently rely on.
+
+Editor: http://localhost:3100/admin/lessons. The API cleans HTML inside blocks against an
+allow-list (`api/internal/article/sanitize.go`).
+
+Update from the live site:
+
+```bash
+node tools/import/lessons-fetch.mjs   # download pages into reference/lessons (GET only)
+node tools/import/lessons.mjs         # parse, compare with the original, write the file
+make lessons                          # update the database; our edits are left alone
+```
+
+**Lesson images and videos** live in `web/public/upload` under the same paths as on the
+live site. To download or top up (then rebuild and restart the web server):
 
 ```bash
 node tools/import/lesson-images.mjs
 ```
 
-Папка не входит в git, скрипт из неё ничего не удаляет; её нужно сохранить отдельно.
-Чего в ней нет, то по переадресации берётся с `levelvan.ru`. Сами видео остаются в
-Kinescope.
+The folder is not in git, and the script deletes nothing from it; keep a copy elsewhere.
+Anything missing there is fetched from `levelvan.ru` through a redirect. The videos
+themselves stay in Kinescope.
 
-Не сделано: загрузка картинок из админки (только по ссылке), редактирование карточек
-авторов, интерактивные версии уроков по подписке (`/edu/<серия>/…`, ведут на `/plus`).
+Not done: image upload from the admin (links only), editing author cards, and the
+subscription-only interactive versions of lessons (`/edu/<series>/…`, which lead to
+`/plus`).
 
-## База данных
+## Database
 
-Postgres из `compose.yaml` слушает `127.0.0.1:5440`. API берёт адрес из `DATABASE_URL`;
-без этой переменной всё хранится в памяти и пропадает при перезапуске.
+Postgres from `compose.yaml` listens on `127.0.0.1:5440`. The API takes its address from
+`DATABASE_URL`; without it everything is kept in memory and lost on restart.
 
-- Схема накатывается при старте из `api/internal/pgstore/migrations` по порядку имён.
-  Применённый файл не редактировать: изменения идут новым файлом.
-- В пустую базу загружается демо-каталог (`SEED_DEMO=off` отключает). Даты курсов
-  фиксируются в момент загрузки и со временем уходят в прошлое.
-- `make db-reset` стирает локальную базу со всеми данными.
+- The schema is applied at startup from `api/internal/pgstore/migrations`, in file-name
+  order. Do not edit an applied file: changes go in a new file.
+- An empty database is loaded with the demo catalog (`SEED_DEMO=off` disables it). Course
+  dates are fixed at load time and drift into the past.
+- `make db-reset` wipes the local database with all its data.
 
-## Каталог
+## Catalog
 
-`api/internal/seed/catalog.json` и обложки в `web/public/media` перенесены с действующего
-сайта. Обновить (нужен установленный Chrome):
+`api/internal/seed/catalog.json` and the covers in `web/public/media` were carried over
+from the live site. To refresh (requires Chrome):
 
 ```bash
 cd tools/import && npm install && npm run import
-make db-reset && make api   # база наполняется только пустая
+make db-reset && make api   # the database is only filled when empty
 ```
 
-Импорт только читает: любые отправки на сайт и счётчики аналитики блокируются.
-Догрузить новое, не очищая базу (пользователи и покупки остаются):
+The import only reads: any submissions to the site and analytics counters are blocked. To
+add new things without clearing the database (users and purchases stay):
 
 ```bash
-node tools/import/missing.mjs [номера записей…]   # темы вне шапки и записи вне подборок
-make catalog                                      # добавить в базу то, чего в ней нет
-node tools/import/places.mjs                      # площадки
+node tools/import/missing.mjs [record numbers…]   # topics outside the header and records outside collections
+make catalog                                      # add to the database what is missing
+node tools/import/places.mjs                      # venues
 ```
 
-`demo.json` — выдуманный набор для тестов. Только страницы курсов (без подборок):
+`demo.json` is an invented set for tests. Only course pages (without collections):
 `node tools/import/courses.mjs`.
 
-**В `catalog.json` лежат отзывы с именами авторов** — это персональные данные. Прежде чем
-отдавать репозиторий посторонним, их нужно убрать или обезличить.
+**Reviews in `catalog.json` are anonymized**: every author is the generic label
+"Слушатель" ("Listener"). Re-importing from the live site brings the real names back,
+which are personal data. Anonymize them again before sharing the repository.
 
-## Остальные разделы
+## Other sections
 
-Списки на данных API: лекторы и их профили, расписание, каталог записей.
+Lists backed by API data: lecturers and their profiles, the schedule, the catalog of
+recordings.
 
-Контентные страницы (подарки, компаниям, практикумы, письма, документы, Plus, страницы
-записей лекций) — готовая вёрстка из админки в `web/src/content/pages`. Обычные идут со
-стилями сайта из `web/public/vendor/legacy` (каждое правило привязано к `.lv-legacy`,
-неиспользуемые выброшены), собранные в Tilda — как лендинги курсов. Их формы и кнопки,
-для которых у нас нет бэкенда, отвечают «ещё не перенесено».
+Content pages (gifts, for companies, workshops, letters, documents, Plus, lecture
+recording pages) are ready-made markup from the admin in `web/src/content/pages`. Regular
+ones use the site styles from `web/public/vendor/legacy` (every rule is scoped to
+`.lv-legacy`, unused ones are dropped); those built in Tilda are handled like course
+landing pages. Their forms and buttons, for which we have no back end, answer "not
+transferred yet".
 
-Обновить по частям: `node tools/import/sections.mjs`, `node tools/import/pages.mjs`.
-Не перенесены интерактив практикумов и экраны за входом оригинала; тренажёры на
-действующем сайте закрыты.
+Update in parts: `node tools/import/sections.mjs`, `node tools/import/pages.mjs`. Not
+transferred: the interactive parts of the workshops and the screens behind the original's
+login; the trainers on the live site are closed.
 
-## Страницы курсов
+## Course pages
 
-Лендинг каждого курса свёрстан в Tilda. Он хранится как контент в
-`web/src/content/landings/<курс>.json.gz`, а раскладку блоков считают её библиотеки из
-`web/public/vendor/tilda` (аналитика и формы не берутся). Общие части — статистика,
-программа, тарифы, набор из трёх курсов, вопросы, отзывы — наши компоненты на данных API.
+Each course landing page is laid out in Tilda. It is stored as content in
+`web/src/content/landings/<course>.json.gz`, and Tilda's libraries from
+`web/public/vendor/tilda` calculate the block layout (analytics and forms are not taken).
+The shared parts (statistics, program, plans, the three-course bundle, questions, reviews)
+are our components on API data.
 
-**Картинки лендингов** берутся из локальной копии `web/public/landing-media` (около
-540 МБ), а пока её нет — с CDN Tilda. Скачать или дополнить:
+**Landing images** come from the local copy `web/public/landing-media` (about 540 MB), and
+until it exists, from the Tilda CDN. To download or top up:
 
 ```bash
 cd tools/import && npm run images
 ```
 
-Папка не входит в git. Скрипт и импорт каталога из неё ничего не удаляют. Если проект в
-Tilda пропадёт, это будет единственная копия, поэтому её нужно сохранить отдельно.
+The folder is not in git. The script and the catalog import delete nothing from it. If the
+Tilda project disappears, this is the only copy, so keep it elsewhere.
 
-Что перенесено из правил сайта: подборки на главной, в каталоге и на страницах тем;
-курс считается записью, когда прошло 60% лекций; скидка на курсы 35/40/50% за один,
-два, три и больше.
+Rules carried over from the site: collections on the home page, in the catalog and on topic
+pages; a course counts as recorded once 60% of its lectures have passed; a 35/40/50%
+discount on courses for one, two, and three or more.
 
-## Конструктор лендингов
+## Landing page builder
 
-`/admin/builder/<курс>`: сверху ширина (компьютер, планшет, телефон), отмена, «▶ Проверить» и
-«Опубликовать»; слева слои страницы (`Layers.tsx`) и чат с AI; в центре сама страница без меню
-сайта, а под ней панель добавления (`Dock.tsx`); справа настройки выбранного (`Inspector.tsx`) двумя вкладками: «Дизайн» (буквы, цвета, фон,
-картинка, углы, а ниже порядок или слой, колонки и их доли, выравнивание, отступы, ширина,
-видимость) и «Эффекты». На планшете и телефоне изменения действуют только там, свои значения подсвечены
-и сбрасываются «как на компьютере». У самого элемента — короткое меню действий
-(`Toolbar.tsx`): изменить текст или картинку, «+», копия, удаление, просьба к AI. Новую секцию
-ставят кнопкой «+ Добавить секцию» на границе секций. Перетаскивание переставляет секции и
-элементы (свободные — двигает), двойной щелчок правит текст на месте; подстановки из данных
-курса видны словами в [скобках]. Часть текста красят, выделив мышью во время правки и выбрав
-цвет над полем (хранится в самой строке, `lib/builder/rich.ts`). Элементы удаляют и клавишей
-Delete; свои картинки — JPG, PNG, WebP, GIF до 8 МБ, крупные уменьшаются в браузере. Файлы
-лежат в `web/.uploads` (вне git), отдаются с `/builder-media/`.
-Шрифт выбирают в «Буквы»: набор с кириллицей (`lib/builder/fonts.ts`, файлы качает
-`node tools/fonts/fetch.mjs` в `web/public/fonts/lib`, лицензии лежат рядом) или свой файл WOFF2,
-TTF, OTF до 2 МБ; заданный у блока достаётся вложенным. Тень — готовые варианты и ползунки: у
-текста ложится под буквы, у картинки по контуру, у блока вокруг. «Матовое стекло» размывает то,
-что под блоком, и делает фон полупрозрачным. Свои шрифты лежат в `web/.uploads`, как и картинки.
-Фон картинкой можно повторить плиткой (орнаментальная полоса, фактура), а углы вместо скругления
-срезать наискось: сплошная рамка и тень идут по срезу.
+`/admin/builder/<course>`: at the top the width (desktop, tablet, phone), undo, "▶ Check"
+and "Publish"; on the left the page layers (`Layers.tsx`) and the AI chat; in the middle
+the page itself without the site menu, with the add panel under it (`Dock.tsx`); on the
+right the settings of the selected element (`Inspector.tsx`) in two tabs: "Design"
+(letters, colors, background, picture, corners, and below that order or layer, columns and
+their proportions, alignment, padding, width, visibility) and "Effects". On tablet and
+phone, changes apply only there; their own values are highlighted and reset with "as on
+desktop". The element itself has a short action menu (`Toolbar.tsx`): edit text or
+picture, "+", copy, delete, ask the AI. A new section is added with the "+ Add section"
+button on the border between sections. Dragging reorders sections and elements (free ones
+are moved), a double click edits text in place; substitutions from course data show as
+words in [brackets]. Part of a text is colored by selecting it with the mouse while
+editing and choosing a color above the field (stored in the string itself,
+`lib/builder/rich.ts`). Elements are also deleted with the Delete key; your own pictures
+are JPG, PNG, WebP or GIF up to 8 MB, large ones are shrunk in the browser. Files live in
+`web/.uploads` (not in git) and are served from `/builder-media/`.
 
-Черновик виден только администратору (`/draft/<курс>`) и на сайт не попадает, пока не нажать
-«Опубликовать».
+The font is chosen under "Letters": a set with Cyrillic (`lib/builder/fonts.ts`, the files
+are downloaded by `node tools/fonts/fetch.mjs` into `web/public/fonts/lib`, licenses lie
+next to them) or your own WOFF2, TTF or OTF file up to 2 MB; a font set on a block is
+inherited by what is inside. Shadow: ready-made variants and sliders; for text it falls
+under the letters, for a picture along its outline, for a block around it. "Frosted glass"
+blurs what is under the block and makes the background translucent. Your own fonts live in
+`web/.uploads`, like pictures. A background picture can be repeated as tiles (an ornamental
+strip, a texture), and corners can be cut diagonally instead of rounded: a solid border and
+the shadow follow the cut.
 
-Свободная сетка (в коде «полотно»; «Свободная секция» в меню добавления или «Дизайн» →
-«Свободная сетка» у блока) — блок со своей сеткой: элементы тянут по ячейкам, растягивают за точки и кладут друг на друга (порядок
-наложения — «Ниже»/«Выше»), метки сверху и слева двигают линии. Расстановка на телефоне и
-планшете своя. Всё внутри масштабируется вместе с экраном (макеты 1280, 820 и 390 px, не
-крупнее 1,5×). Устройство: `lib/builder/board.ts`, `components/builder/overlay.ts`.
+A draft is visible only to the administrator (`/draft/<course>`) and stays off the site
+until you press "Publish".
 
-Анимация (вкладка «Эффекты» и дорожка под страницей). У ещё неподвижного элемента сначала
-спрашивают «когда»: появление, прокрутка, щелчок или наведение (или берут готовый эффект). Дальше
-одно действие целиком в панели: «Что меняется» (размер, вбок, вниз, поворот, видимость, размытие,
-шторка, цвета), значения «Начало» и «Конец» рядом, по чему щёлкать или на что наводить, характер и
-скорость. Нажали «Начало» или «Конец» — элемент двигают, тянут за уголок и крутят прямо на странице.
-На дорожке это подписанные полоски: тянут (когда начать) и растягивают (сколько длиться),
-наложенные идут строчками; плеер проигрывает с начала, по кругу и вдвое медленнее.
-«Повторять» гоняет действие без конца (туда-обратно или сначала): при появлении, после щелчка и
-пока мышь на элементе, при прокрутке — нет. «☆ В мои эффекты» кладёт всё движение элемента с этим
-запуском на общую для всех курсов полку (`web/.drafts/library/effects.json`), оттуда его дают другим. Прокрутка
-с галочкой «экран замирает» — сцена «как у Apple». Shift+щелчок выбирает несколько элементов: один
-эффект на всех, можно по очереди. Текст ходит целиком, по словам или буквам. Есть «вся секция
-сразу»: «Заголовок по словам», «Волной», «Шторкой». На узких ширинах действия можно задать свои.
+The free grid (called "canvas" in the code; "Free section" in the add menu, or "Design" →
+"Free grid" on a block) is a block with its own grid: elements are dragged across cells,
+stretched by handles and laid over one another (stacking order is "Lower"/"Higher"); the
+marks at the top and left move the lines. Phone and tablet get their own arrangement.
+Everything inside scales with the screen (layouts of 1280, 820 and 390 px, no more than
+1.5×). Implementation: `lib/builder/board.ts`, `components/builder/overlay.ts`.
 
-Играет это [GSAP](https://gsap.com) (`components/builder/timelines.ts`), подгружается только на
-страницах с действиями; расчёты — `lib/builder/timeline.ts`. **Лицензия GSAP** запрещает без
-письменного согласия Webflow использовать его в инструментах анимации без кода, конкурирующих с
-Webflow: до выкладки конструктора на сайт согласие нужно получить.
+Animation (the "Effects" tab and the track under the page). For an element that is still,
+you first answer "when": appearance, scroll, click or hover (or take a ready-made effect).
+Then one whole action in the panel: "What changes" (size, sideways, down, rotation,
+visibility, blur, curtain, colors), the "Start" and "End" values side by side, what to
+click or hover, character and speed. Press "Start" or "End" and the element is moved,
+pulled by its corner and rotated right on the page. On the track the actions are labeled
+bars: drag them (when to start) and stretch them (how long they last); overlapping ones go
+in rows; the player plays from the start, in a loop and at half speed. "Repeat" runs the
+action endlessly (back and forth, or from the start): on appearance, after a click and
+while the mouse is on the element, but not on scroll. "☆ To my effects" puts all of an
+element's motion with this trigger on a shelf shared by all courses
+(`web/.drafts/library/effects.json`), from where it is given to others. Scroll with the
+"screen freezes" checkbox is an Apple-style scene. Shift+click selects several elements:
+one effect for all, optionally one after another. Text moves whole, by words or by
+letters. There is a "whole section at once" option: "Heading by words", "Wave", "Curtain".
+On narrow widths the actions can be set separately.
 
-Ниже действий — «Закрепить при прокрутке»: не закреплять, только этот элемент (когда рядом есть
-что листать) или весь экран секции (полотно включается само). Простые эффекты под ним, под
-«Постоянное движение и прилипание»: покачивание и пульсация без конца и стопка карточек (`lib/builder/motion.ts`,
-`components/builder/Motion.tsx`). При «уменьшить движение» в системе анимации выключены, кроме
-замирающих сцен: без них там не всё прочесть. Прежние «серии», «кадры сцены» и точки переводятся
-в действия при чтении (`lib/builder/legacy.ts`).
+This is played by [GSAP](https://gsap.com) (`components/builder/timelines.ts`), loaded
+only on pages with actions; the calculations are in `lib/builder/timeline.ts`. **The GSAP
+license** forbids using it, without Webflow's written consent, in no-code animation tools
+that compete with Webflow: get that consent before putting the builder on a site.
 
-Публикация: страница сохраняется в Postgres (`course_pages`, строки только добавляются) и
-показывается на адресе курса или записи вместо прежней; «Снять с сайта» возвращает прежнюю.
-Цены, программа и отзывы в готовых блоках берутся из данных курса на лету, а набранное
-текстом само не обновляется.
+Below the actions is "Pin on scroll": do not pin, pin only this element (when there is
+something to scroll beside it) or the whole screen of the section (the canvas turns on by
+itself). The simple effects are under it, in "Constant motion and sticking": endless
+swaying and pulsing, and a stack of cards (`lib/builder/motion.ts`,
+`components/builder/Motion.tsx`). With "reduce motion" set in the system, animations are
+off, except freezing scenes: without them not everything there can be read. The old
+"series", "scene frames" and points are converted into actions when read
+(`lib/builder/legacy.ts`).
 
-История черновиков лежит в `web/.drafts` (вне git).
+Publishing: the page is saved to Postgres (`course_pages`, rows are only appended) and
+shown at the course or recording address in place of the previous one; "Take off the site"
+brings the previous one back. Prices, program and reviews in the ready-made blocks come
+from course data on the fly, while what was typed as text does not update by itself.
 
-AI настраивается в `web/.env.local`:
+The draft history is kept in `web/.drafts` (not in git).
+
+The AI is configured in `web/.env.local`:
 
 ```bash
-ANTHROPIC_API_KEY=…      # ключ из console.anthropic.com; боевой путь
-AI_PROVIDER=cli          # вместо ключа, только для разработки: через установленный Claude Code
-AI_MODEL=claude-opus-5-5 # по умолчанию
-AI_EFFORT=medium         # low быстрее и дешевле, high тщательнее
+ANTHROPIC_API_KEY=…      # key from console.anthropic.com; the production path
+AI_PROVIDER=cli          # instead of a key, for development only: via an installed Claude Code
+AI_MODEL=claude-opus-5-5 # default
+AI_EFFORT=medium         # low is faster and cheaper, high is more thorough
 ```
 
-Модели уходят данные курса, документ страницы и переписка; тексты отзывов и имена авторов
-не уходят; названия загруженных файлов уходят. Устройство: `web/src/lib/builder` (формат, проверка, правки, `ai/`).
+The model is sent the course data, the page document and the conversation; review texts
+and author names are not sent; names of uploaded files are. Implementation:
+`web/src/lib/builder` (format, validation, edits, `ai/`).
 
-## Проверки
+## Checks
 
 ```bash
-make test      # API на хранилище в памяти, типы и сборка фронта
-make test-db   # те же тесты API на настоящем Postgres
-cd tools/e2e && npm run coverage   # всё ли из карты сайта прода открывается у нас
+make test      # API on in-memory storage, types and front-end build
+make test-db   # the same API tests on a real Postgres
+cd tools/e2e && npm run coverage   # does everything on the production site map open here
 ```
 
 ## API
 
-| Метод и путь | Что отдаёт |
+| Method and path | Returns |
 |---|---|
-| `GET /healthz` | проверка живости |
-| `GET /api/v1/home`, `/catalog`, `/categories/{slug}` | подборки страниц |
-| `GET /api/v1/promo` | акция и ступени скидки |
-| `GET /api/v1/categories` | темы |
-| `GET /api/v1/courses?category=&status=&q=&limit=&offset=` | каталог, `status`: `upcoming`, `running`, `recorded` |
-| `GET /api/v1/courses/{slug}` | страница курса |
-| `POST /api/v1/subscriptions` `{"email": "..."}` | 201 новый, 200 уже есть, 422 неверный адрес |
+| `GET /healthz` | liveness check |
+| `GET /api/v1/home`, `/catalog`, `/categories/{slug}` | page collections |
+| `GET /api/v1/promo` | the sale and discount tiers |
+| `GET /api/v1/categories` | topics |
+| `GET /api/v1/courses?category=&status=&q=&limit=&offset=` | catalog, `status`: `upcoming`, `running`, `recorded` |
+| `GET /api/v1/courses/{slug}` | course page |
+| `POST /api/v1/subscriptions` `{"email": "..."}` | 201 new, 200 already exists, 422 bad address |
+| `POST /api/v1/auth/register`, `/login`, `/logout` | sign-in; the response contains `token` |
+| `GET /api/v1/me`, `/me/orders`, `/me/courses`, `/me/courses/{slug}` | personal account |
+| `PUT /api/v1/me/courses/{slug}/lessons/{n}` | position and watched mark |
+| `POST /api/v1/carts`, `GET /carts/{id}` | cart (available to a guest) |
+| `POST /carts/{id}/items`, `DELETE /carts/{id}/items/{slug}` | cart contents |
+| `PUT`, `DELETE /carts/{id}/promocode` | promo code |
+| `POST /api/v1/orders`, `GET /orders/{id}` | order |
+| `POST /api/v1/orders/{id}/stub-payment` | payment stub |
+| `GET`, `PUT /api/v1/admin/courses/{slug}` | product for editing: prices without discount, in kopecks |
+| `PUT /api/v1/admin/promo` | the sale; empty `tiers` turn it off |
+| `POST /api/v1/auth/password/forgot`, `/reset` | password reset |
+| `PUT /api/v1/carts/{id}/friend` | code from a friend's personal link |
+| `GET /api/v1/me/rewards`, `/recommendations`, `/favorites`, `/reviews` | personal account |
+| `PUT`, `DELETE /api/v1/me/favorites/{slug}`; `PUT /api/v1/me/reviews` | favorites and reviews |
+| `GET`, `POST /api/v1/me/courses/{slug}/upgrades` | plan upgrade |
+| `GET /api/v1/reviews?subject=` | verified reviews |
+| `POST /api/v1/payments/webhook` | payment or refund notification, signed with `X-Signature` |
+| `GET /api/v1/admin/orders`, `/promocodes`, `/reviews`, `/mails` | admin: orders, codes, review moderation, emails |
+| `GET /api/v1/articles/{series}/{part}` | a lesson and the author card |
+| `GET`, `POST /api/v1/admin/articles` | list (`?q=&page=`) and a new draft |
+| `GET`, `PUT /api/v1/admin/articles/{series}/{part}` | the whole lesson |
+| `GET /api/v1/admin/article-authors` | lesson authors |
+| `GET`, `PUT /api/v1/admin/belts/{page}` | page collections: `home`, `catalog`, `recordings`, `category:<topic>`; saved whole |
 
-| `POST /api/v1/auth/register`, `/login`, `/logout` | вход; ответ содержит `token` |
-| `GET /api/v1/me`, `/me/orders`, `/me/courses`, `/me/courses/{slug}` | кабинет |
-| `PUT /api/v1/me/courses/{slug}/lessons/{n}` | позиция и отметка о просмотре |
-| `POST /api/v1/carts`, `GET /carts/{id}` | корзина (доступна гостю) |
-| `POST /carts/{id}/items`, `DELETE /carts/{id}/items/{slug}` | состав корзины |
-| `PUT`, `DELETE /carts/{id}/promocode` | промокод |
-| `POST /api/v1/orders`, `GET /orders/{id}` | заказ |
-| `POST /api/v1/orders/{id}/stub-payment` | оплата-заглушка |
-| `GET`, `PUT /api/v1/admin/courses/{slug}` | товар для правки: цены без скидки, в копейках |
-| `PUT /api/v1/admin/promo` | акция; пустые `tiers` выключают её |
-| `POST /api/v1/auth/password/forgot`, `/reset` | восстановление пароля |
-| `PUT /api/v1/carts/{id}/friend` | код из личной ссылки друга |
-| `GET /api/v1/me/rewards`, `/recommendations`, `/favorites`, `/reviews` | кабинет |
-| `PUT`, `DELETE /api/v1/me/favorites/{slug}`; `PUT /api/v1/me/reviews` | избранное и отзывы |
-| `GET`, `POST /api/v1/me/courses/{slug}/upgrades` | повышение тарифа |
-| `GET /api/v1/reviews?subject=` | проверенные отзывы |
-| `POST /api/v1/payments/webhook` | уведомление об оплате или возврате, подпись `X-Signature` |
-| `GET /api/v1/admin/orders`, `/promocodes`, `/reviews`, `/mails` | админка: заказы, коды, проверка отзывов, письма |
-| `GET /api/v1/articles/{серия}/{часть}` | урок и карточка автора |
-| `GET`, `POST /api/v1/admin/articles` | список (`?q=&page=`) и новый черновик |
-| `GET`, `PUT /api/v1/admin/articles/{серия}/{часть}` | урок целиком |
-| `GET /api/v1/admin/article-authors` | авторы уроков |
-| `GET`, `PUT /api/v1/admin/belts/{page}` | подборки страницы: `home`, `catalog`, `recordings`, `category:<тема>`; сохраняются целиком |
+Cart and order paths also start with `/api/v1`. Where sign-in is needed, send
+`Authorization: Bearer <token>`. The browser does not talk to the API directly: the token
+lives in an httpOnly cookie and the Next server makes the requests.
 
-Пути корзины и заказов тоже начинаются с `/api/v1`. Где нужен вход, передаётся
-`Authorization: Bearer <token>`. Браузер с API напрямую не общается: токен лежит в
-httpOnly-cookie, запросы делает сервер Next.
+## Payment stub
 
-## Оплата-заглушка
+`stub-payment` plays the part of a payment service: the caller picks the outcome, and on
+success the API receives the same signed notification a real one would send. It is on only
+when the API listens on a local address. To force it: `PAYMENT_STUB=on` or `off`. A real
+service needs `POST /api/v1/payments/webhook`; turn the simulation off then.
 
-`stub-payment` изображает платёжный сервис: исход выбирает вызывающий, а при успехе
-API получает то же подписанное уведомление, что прислал бы настоящий. Она включена, только
-когда API слушает локальный адрес. Принудительно: `PAYMENT_STUB=on` или `off`.
-Настоящему сервису нужен `POST /api/v1/payments/webhook`; имитацию тогда выключить.
+Errors: `{"error": {"code": "...", "message": "..."}}`. Money is in kopecks.
 
-Ошибки: `{"error": {"code": "...", "message": "..."}}`. Деньги в копейках.
+## Turning the mock into a real back end
 
-## Как превращать мок в настоящий бэкенд
-
-- `api/internal/catalog`, `account`, `shop`, `article`: правила и по интерфейсу `Repository` в каждом.
-- `api/internal/pgstore`: эти интерфейсы поверх Postgres.
-- `api/internal/memstore`: они же в памяти, для тестов и запуска без базы.
-- `api/internal/seed`: демо-каталог и перенесённые уроки.
-- `api/internal/valid`: общие проверки ввода.
+- `api/internal/catalog`, `account`, `shop`, `article`: rules, and a `Repository` interface
+  in each.
+- `api/internal/pgstore`: those interfaces on top of Postgres.
+- `api/internal/memstore`: the same in memory, for tests and running without a database.
+- `api/internal/seed`: the demo catalog and the carried-over lessons.
+- `api/internal/valid`: shared input checks.
 - `api/internal/httpapi`: HTTP.
 
-До настоящей нагрузки нужно:
+Before real load you need to:
 
-- перенести фильтры и пагинацию каталога в SQL: сейчас он читается целиком, а корзина
-  и кабинет читают его по разу на каждый курс;
-- подключить настоящие платёжный и почтовый сервисы, чеки по 54-ФЗ;
-- в админке: журнал изменений и защита от одновременной правки (сейчас побеждает
-  последнее сохранение);
-- добавить подтверждение почты и подписки;
-- ограничить частоту запросов по IP и вынести счётчик подбора пароля из памяти процесса;
-- чистить брошенные корзины и протухшие сессии;
-- задать пароль базы и TLS через окружение (в репозитории только локальный).
+- move catalog filters and pagination into SQL: it is now read whole, and the cart and
+  account read it once per course;
+- connect real payment and mail services, and fiscal receipts (Russian 54-FZ);
+- in the admin: a change log and protection against simultaneous edits (the last save wins
+  now);
+- add email and subscription confirmation;
+- rate-limit requests by IP and move the password-guess counter out of process memory;
+- clean up abandoned carts and expired sessions;
+- set the database password and TLS through the environment (the repository has only the
+  local one).
 
-## Папки
+## Folders
 
-- `web/`, `api/`: проект
-- `compose.yaml`, `Makefile`: локальная база и команды
-- `docs/use-cases.md`: сценарии оригинала и этапы
-- `tools/import/`: перенос каталога с действующего сайта
-- `reference/`: снимок действующего сайта для сверки; в git не входит из-за объёма
+- `web/`, `api/`: the project
+- `compose.yaml`, `Makefile`: the local database and commands
+- `docs/use-cases.md`: the original's scenarios and stages (in Russian)
+- `tools/import/`: carrying the catalog over from the live site
+- `reference/`: a snapshot of the live site for comparison; not in git because of its size
